@@ -1,0 +1,89 @@
+{
+  "slug": "05-organizacion-mvc",
+  "name": "Organización y MVC",
+  "desc": "Responsabilidades de las capas",
+  "refs": "reserva/ReservaController.java · reserva/ReservaService.java",
+  "visuales": {
+    "capas": {
+      "titulo": "Recorrido de una reserva",
+      "columnas": [
+        "Capa",
+        "Trabajo"
+      ],
+      "filas": [
+        [
+          "React",
+          "Captura la selección y muestra el resultado"
+        ],
+        [
+          "Controlador",
+          "Recibe el DTO y delega"
+        ],
+        [
+          "Servicio",
+          "Aplica las reglas"
+        ],
+        [
+          "Repositorio",
+          "Consulta y persiste"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "MVC-E1",
+      "modo": "escrito",
+      "enunciado": "¿Dónde colocarías una regla de disponibilidad que debe aplicarse a toda creación de reservas?",
+      "visual": "capas",
+      "pista": "Ubicá la capa que coordina la operación.",
+      "intentos": [],
+      "opciones": [
+        "En el CSS",
+        "En ReservaService",
+        "En el botón de React",
+        "Solo en el record de respuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "El servicio aplica reglas al caso de uso independientemente del cliente.",
+      "variante": "¿Qué capa protege la regla si el cliente es PowerShell?",
+      "porOpcion": [
+        "CSS controla la presentación.",
+        "",
+        "Un cliente distinto puede omitir el botón.",
+        "El DTO de respuesta llega después de guardar."
+      ]
+    },
+    {
+      "id": "MVC-E2",
+      "modo": "escrito",
+      "enunciado": "¿Qué componente traduce un conflicto del dominio en una respuesta HTTP?",
+      "visual": "capas",
+      "pista": "Buscá la clase que maneja excepciones de varios controladores.",
+      "intentos": [],
+      "opciones": [
+        "El DataSource",
+        "El componente de paginación",
+        "ApiExceptionHandler",
+        "La clave foránea"
+      ],
+      "correcta": 2,
+      "explicacion": "El consejo de controladores mapea la excepción del servicio a una respuesta HTTP.",
+      "variante": "¿Qué clase conoce tanto el tipo de excepción como el código HTTP?",
+      "porOpcion": [
+        "DataSource proporciona conexiones.",
+        "La paginación navega por resultados.",
+        "",
+        "La FK pertenece a la base de datos."
+      ]
+    },
+    {
+      "id": "MVC-A1",
+      "modo": "entrevista",
+      "enunciado": "Recorré POST /api/reservas desde el formulario hasta Oracle y de vuelta. Indicá quién valida, quién guarda y dónde se arma la respuesta HTTP de un conflicto.",
+      "visual": "capas",
+      "pista": "Seguí la llamada controlador → servicio → repositorio.",
+      "intentos": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "01-java-poo",
+    "name": "Java y POO"
+  },
+  {
+    "slug": "02-entorno-java",
+    "name": "Entorno Java"
+  },
+  {
+    "slug": "03-oracle-jdbc",
+    "name": "Oracle y JDBC"
+  },
+  {
+    "slug": "04-spring-backend",
+    "name": "Spring y API"
+  },
+  {
+    "slug": "05-organizacion-mvc",
+    "name": "Organización y MVC"
+  },
+  {
+    "slug": "06-react",
+    "name": "React"
+  }
+]

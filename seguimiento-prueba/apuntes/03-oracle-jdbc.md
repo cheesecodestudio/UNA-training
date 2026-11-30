@@ -1,0 +1,176 @@
+# Oracle y JDBC
+
+Restricciones, transacciones y reportes
+
+**Código del proyecto** · db scripts/tables.sql · reporte/ReporteJdbcDao.java
+
+**escrito** · —/10 · 0/3 preguntas calificadas
+
+**entrevista** · —/10 · 0/7 preguntas calificadas
+
+## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
+
+escrito · Pendiente
+
+- A. Una fila con total 1
+- B. Ninguna fila
+- C. Una fila con total 0
+- D. Un error de integridad
+
+## BD-E2 · Para el equipo 22 existe 10:00–11:00. ¿Qué intervalo futuro podría comenzar justo al terminar esa reserva?
+
+escrito · Pendiente
+
+- A. 09:50–10:10
+- B. 11:00–12:00
+- C. 09:00–10:30
+- D. 10:30–10:45
+
+## BD-E3 · Con autocommit desactivado, confirmaste A; después insertaste B y ejecutaste ROLLBACK. ¿Qué queda?
+
+escrito · Pendiente
+
+- A. Solo A
+- B. Solo B
+- C. A y B
+- D. Ninguna fila
+
+## BD-01 · Compará LEFT JOIN e INNER JOIN en el reporte. Predecí el resultado para un equipo sin reservas y otro con dos, y explicá COUNT(r.id).
+
+entrevista · Antecedente
+
+
+### Intento 1 · 2026-11-30
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Si hiciera un inner join aparecerían reservas sin equipo, porque puede darse el caso de que un equipo haya sido reservado. La reserva queda como historial y yo podría eliminar ese equipo. Y cuando elimine ese equipo va a aparecer como que hay un equipo nulo con X cantidad de reservas. Entonces por eso se hace un left join para que sea las reservas que tenga cada uno de los equipos
+
+Identificaste que el reporte parte de equipos. INNER JOIN exige una coincidencia y la FK impide borrar un equipo referenciado.
+
+## BD-02 · Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.
+
+entrevista · Pendiente
+
+
+## BD-03 · ¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.
+
+entrevista · Antecedente
+
+
+### Intento 1 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Oracle no lo permite, y la restricción especifica es ORA-00001 Que por ser unique no deja crear un dato con el mismo valor en otra fila.
+
+Reconociste el duplicado. ORA-00001 identifica el error y UQ_EQUIPO_CODIGO identifica la restricción.
+
+### Intento 2 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Si, tambien aplica al update
+
+También se valida al modificar la fila.
+
+### Intento 3 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> UQ es restriccion y ORA es error
+
+Precisaste la distinción después de la devolución.
+
+## BD-04 · Con autocommit desactivado, ¿qué pasa con el primer INSERT si el segundo falla? Mostrá el efecto de COMMIT y ROLLBACK.
+
+entrevista · Antecedente
+
+
+### Intento 1 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> No, porque se ejecutaron separados, entonces, el primero se inserta bien y el segundo no se inserta por la restriccion.
+
+El primer cambio puede seguir pendiente hasta COMMIT o ROLLBACK.
+
+### Intento 2 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Si el autocommit no está habilitado se puede perder ese insert
+
+Un rollback antes del commit revierte el primer cambio pendiente.
+
+## BD-05 · Compará PK, UNIQUE y FK de EQUIPO con un ejemplo. ¿Qué ocurre al intentar modificar una clave referenciada?
+
+entrevista · Antecedente
+
+
+### Intento 1 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> ID funciona como primary key, es decir, la que se va a usar para relacionarse con otras tablas, en cambio codigo es un dato que vamos a usar y no queremos que se duplique ni relacionarlo porque puede cambiar, en cambio ID por más actualizaciones que se le haga a la fila va a seguir teniendo el mismo valor.
+
+Identificaste la clave estable y el código de negocio. Una PK puede cambiar si las restricciones lo permiten.
+
+### Intento 2 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> La restriccion de la fk dice que tiene que ser un valor existente en la otra tabla para poder relacionarlos y si no existe dicho id no puede crear la relacion.
+
+La FK exige que el equipo referenciado exista.
+
+### Intento 3 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> No, se puede modificar. Pero me surge una duda. Que pasa con las relaciones a ese primary key?
+
+Con la FK inmediata del proyecto, una referencia existente impide dejar una fila hija huérfana.
+
+## BD-06 · Dado un UNIQUE hipotético sobre (equipo_id, inicio), explicá por qué permite algunos solapamientos y qué haría ReservaService con ellos.
+
+entrevista · Antecedente
+
+
+### Intento 1 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Segun la tabla choca con A porque tienen el mismo equipo y la misma hora de inicio y unique dice que esos dos valores no se pueden repetir.
+
+La combinación completa determina el duplicado en ese supuesto.
+
+### Intento 2 · Fecha sin registrar
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Este unique no garantiza que hayan reservas cruzadas porque valida que no sean IGUALES, por ejemplo; en el caso de que exista una reserva del equipo 1 de 10 a 12, y alguien intenta reservar el equipo 1 de 11 a 13 ahí existe solapamiento y la restriccion de unique no aplica porque la hora de inicio es distinta
+
+El ejemplo distingue duplicidad de solapamiento. El script tables.sql contiene un índice ordinario sobre el horario.
+
+### Intento 3 · 2026-11-30
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Bueno, bueno, esto pasa porque la validación dice que las horas de inicio tienen que ser distintas. Y en efecto, son distintas. Una es a las 10 y la otra a las 10 y media. Entonces, aunque esté en medio del intervalo, es esa validación hace que se pueda crear directamente desde la base de datos, ¿verdad? O que no se valide ese choque.
+
+Un UNIQUE hipotético permitiría inicios distintos. En el servicio, la consulta compara el inicio y el fin.
+
+## BD-07 · Elegí entre JDBC y Spring Data JPA para dos operaciones de CampusReserva. Explicá qué escribiste vos y cómo se arma el DTO del reporte.
+
+entrevista · Antecedente
+
+
+### Intento 1 · 2026-11-30
+
+antecedente · Ayuda sin registrar · Sin nota
+
+> Y en la dos lo que sucede aquí es que en Spring Data JPA lo que él utiliza es una estructura ya existente de Spring Boot para consultas repetitivas o consultas muy comunes, como lo puede ser crear una reserva, obtener todas las reservas. Esto lo puede hacer con esta data. Pero ¿cuándo debemos de usar JDBC? Bueno, cuando son consultas complejas, como la de reportes, porque es algo donde le estamos dando un intervalo y que traiga ciertos datos, no toda la tabla, sino ciertos datos. Entonces esa es la diferencia
+
+JPA también admite consultas complejas. JDBC te da control explícito del SQL, los parámetros y el mapeo.
+

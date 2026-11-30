@@ -1,0 +1,906 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>CampusReserva — práctica UNA · Java, Oracle y React</title><meta name="data-notion-page-icon" content="🎓"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%93%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="415e7ec3-2658-8142-a852-c2f74e9b931f" class="page sans" data-notion-page-icon="🎓"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎓"></span></div><h1 class="page-title" dir="auto">CampusReserva — práctica UNA · Java, Oracle y React</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3ab935a1-73bb-4434-8854-67fa003e2ff8" class="" dir="auto">Empezá aquí</h2><p id="b1264802-a24d-4989-8683-ccd7ab48ce57" class="" dir="auto"><strong>Meta:</strong> construir y explicar una aplicación Java + Oracle + React sin depender de código generado que no entendás. El escenario es ficticio y universitario: no representa un sistema confirmado ni el contenido real de la prueba de la UNA.</p><p id="92d27857-c291-476e-ae69-ed9cfedb43d1" class="" dir="auto"><strong>Primera entrega:</strong> crear un equipo desde React, guardarlo en Oracle y verlo tras reiniciar el backend. Luego incorporás reservas y las políticas de POO.</p><ul id="e4e20e31-c85c-4220-9848-f904149cec10" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Completar entorno y conexión Oracle.</span><div class="indented"></div></li></ul><ul id="ad05d2d6-1683-48ad-8867-66e73c262ec2" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Terminar CRUD vertical de equipos.</span><div class="indented"></div></li></ul><ul id="4c7a82dd-edf1-4faa-bbcd-304a75c76048" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Incorporar políticas Java y reservas.</span><div class="indented"></div></li></ul><ul id="454f5d6a-bb40-49f4-a649-b34d796204a9" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Escribir JDBC explícito y demostrarlo.</span><div class="indented"></div></li></ul><ul id="3e184dc1-d35e-4c31-9ba3-a91193d75f90" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Completar pruebas y repetir el simulacro sin IA.</span><div class="indented"></div></li></ul><p id="d3363a37-bf74-4a5a-90a6-5a4669c215b1" class="" dir="auto"><strong>Regla de estudio:</strong> leé el objetivo, intentá implementarlo, verificá el resultado y explicalo en voz alta. Una casilla completa requiere evidencia, no solamente haber leído.</p><nav id="dd71c917-c286-4745-8777-f19fa7aa342b" class="table_of_contents" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#3ab935a1-73bb-4434-8854-67fa003e2ff8">Empezá aquí</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#b88ec058-3beb-4ccd-beac-bcc2e441cff2">1. Proyecto: CampusReserva</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#16a35779-422d-4494-95ea-bbd3363d3a5d">Reglas verificables</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#238f1be1-0c6a-4476-b9ae-504fff627a20">2. Versiones y decisiones</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#e6228862-1fcb-44a5-b158-4e172308666f">Fuentes oficiales</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#3f7f7826-9aac-4a8b-9c75-1ea1cb86a0db">3. Visualizadores interactivos</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#11a8e796-a2dd-44db-9bd8-137c927ab054">4. Mapa de conceptos: dónde implementarlos y cómo demostrar dominio</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#b8e4e6f3-e0fd-4506-b873-9d6796666fdd">5. Arquitectura y estructura</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#56c48d1f-d1bc-4a29-a322-f70a6532acdb">6. Paso 1 — Preparar VS Code y el entorno (1–2 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#d58f2b87-ca4f-4be0-a564-98d596a3c479">7. Paso 2 — Oracle y diseño relacional (2–3 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#ad3c17e9-12f4-4acb-b261-b391362d3a00">8. Paso 3 — POO sin Spring (2 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#f4e9f06c-1466-4ff6-9124-0a2aae06a14f">9. Paso 4 — Conectar Spring y construir CRUD (3–4 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#8094daaf-0025-479b-ae38-071a1933c626">10. Paso 5 — Reservas, reglas y concurrencia (3 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#c38c55ed-b9cd-474b-a07d-d3fb1df0b082">11. Paso 6 — JDBC explícito (2–3 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#abadcf94-4b43-421a-8325-f091f805b6a7">12. Paso 7 — React (3–4 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#7e5bf5b3-d892-4b8b-8763-f22460740ab4">13. Paso 8 — Verificación y explicación (2 h)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#b93f225f-97f6-4e67-ba88-4798e0fba738">14. Ruta de práctica y simulacro</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#a03298ee-f8cc-40b2-be85-87630e813f6b">15. Entregable final y criterio de cierre</a></div></nav><h2 id="b88ec058-3beb-4ccd-beac-bcc2e441cff2" class="" dir="auto">1. Proyecto: CampusReserva</h2><p id="a638d4b8-b38c-4708-97cb-215c30f5bf19" class="" dir="auto">Una unidad académica administra préstamos por horario de equipos: proyectores, cámaras y laptops. Usuarios ficticios, de tipo ESTUDIANTE o DOCENTE, reservan un equipo.</p><p id="decfab07-62ac-4b54-ac47-de8001541d6b" class="" dir="auto"><strong>CRUD completo:</strong> equipos y usuarios. Crear, listar, consultar por ID, editar y eliminar registros sin reservas asociadas. Si existen reservas, DELETE devuelve 409; se ofrece desactivar para conservar historial.</p><p id="49c5fd7e-8ddd-4567-b097-e920211be554" class="" dir="auto"><strong>Funcionalidad distintiva:</strong> reservar sin solapamientos y aplicar límites por tipo de usuario: estudiantes hasta 2 horas; docentes hasta 4 horas. Estas son reglas inventadas para practicar, no políticas de la UNA.</p><p id="7f0cf18d-0a41-4d15-9782-b6a3e3df921f" class="" dir="auto"><strong>Reservas:</strong> crear, listar, consultar y cancelar. No modificar horarios en el MVP: cancelar y crear otra. Una reserva cancelada no bloquea disponibilidad. Cancelar dos veces conserva CANCELADA y devuelve el estado actual.</p><p id="cf8ce96e-4650-44db-a5bc-423aaa35922e" class="" dir="auto"><strong>Fuera del alcance inicial:</strong> login, pagos, correos, calendario visual complejo, microservicios, Docker si ya tenés Oracle funcionando, despliegue público y personalización gráfica extensa. Usá datos sintéticos. Esta aplicación sin autenticación es un laboratorio local, no un sistema listo para producción.</p><h3 id="16a35779-422d-4494-95ea-bbd3363d3a5d" class="" dir="auto">Reglas verificables</h3><ol type="1" id="f7edf48c-f226-43a8-88dc-6d9136dc007f" class="numbered-list" start="1" dir="auto"><li>Usuario y equipo deben existir y estar activos.</li></ol><ol type="1" id="0d9fe575-0d15-42f5-95ed-85ca7836c9a0" class="numbered-list" start="2" dir="auto"><li>Inicio debe ser anterior a fin y no estar en el pasado.</li></ol><ol type="1" id="4033460d-ab7d-4517-9659-2e9f67e68df2" class="numbered-list" start="3" dir="auto"><li>Una reserva no puede superar el máximo permitido por la política del usuario.</li></ol><ol type="1" id="516292fa-b2c8-4b30-9d8b-911ed827e648" class="numbered-list" start="4" dir="auto"><li>Hay conflicto si existe una reserva ACTIVA del mismo equipo con inicio &lt; nuevoFin y fin &gt; nuevoInicio.</li></ol><ol type="1" id="a0269057-ab58-4a37-bcf6-b1288e654b32" class="numbered-list" start="5" dir="auto"><li>Se permite una reserva que empieza exactamente cuando otra termina.</li></ol><ol type="1" id="fc836887-6567-4455-a147-8891bb48b5f8" class="numbered-list" start="6" dir="auto"><li>Todas las rutas de creación adquieren el bloqueo del equipo antes de consultar e insertar.</li></ol><ol type="1" id="193369cd-7492-4dad-913b-19747acfed5b" class="numbered-list" start="7" dir="auto"><li>No se permite borrar usuarios/equipos que tengan historial.</li></ol><ol type="1" id="ff5a82ba-5ff9-48d9-abe3-cef4d35a2ad4" class="numbered-list" start="8" dir="auto"><li>Se acepta duración fraccionaria: compará Duration, no toHours(), que trunca minutos.</li></ol><p id="951a0222-d66f-420e-9208-0b6d59c15cde" class="" dir="auto">Para simplificar, el MVP usa LocalDateTime, JSON sin offset y TIMESTAMP: todos representan hora local de Costa Rica. Documentalo; no uses toISOString() en el frontend, porque convierte a UTC. Si después soportás múltiples zonas, migrá el contrato completo a instantes/offsets.</p><h2 id="238f1be1-0c6a-4476-b9ae-504fff627a20" class="" dir="auto">2. Versiones y decisiones</h2><p id="bff9848c-fe30-4693-bd7b-79c3196e05c4" class="" dir="auto">Verificación documental: <time datetime="2026-11-11" data-notion-date-format="relative">@November 11, 2026</time>. Context7 consultado para Spring Boot, React y Oracle JDBC; versiones contrastadas con documentación oficial. Esto es compatibilidad documentada, no una instalación probada en tu PC.</p><table id="cf3d2f49-cab7-4700-875c-eb4fabcd9ee5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="fe11546e-5c5d-498f-8ce8-626b7b258629" dir="ltr"><th id="C]bI" class="simple-table-header-color simple-table-header">Componente</th><th id=":?CW" class="simple-table-header-color simple-table-header">Elección</th><th id="{TER" class="simple-table-header-color simple-table-header">Motivo y control</th></tr></thead><tbody><tr id="7e9e307f-8681-4513-ab52-380e9be6a9dd" dir="ltr"><td id="C]bI" class="">Java</td><td id=":?CW" class="">JDK 21 LTS, parche vigente de tu distribución</td><td id="{TER" class="">Compatible con la línea Boot elegida; aprendé fundamentos sin depender de características nuevas</td></tr><tr id="55b16007-bd01-4638-830d-6a88ab2209ef" dir="ltr"><td id="C]bI" class="">Backend</td><td id=":?CW" class="">Spring Boot 4.1.2, Maven Wrapper, Java</td><td id="{TER" class="">La referencia oficial consultada muestra 4.1.2 estable; no elegir RC/SNAPSHOT</td></tr><tr id="051d6b76-27c5-4422-bbdc-2bb6f8ce359e" dir="ltr"><td id="C]bI" class="">Spring</td><td id=":?CW" class="">MVC + Data JPA + Validation</td><td id="{TER" class="">Dejar versiones transitivas bajo el BOM de Boot</td></tr><tr id="3645ba1f-7919-42e2-9996-a4c3f0607c02" dir="ltr"><td id="C]bI" class="">Oracle local</td><td id=":?CW" class="">Oracle AI Database Free 26ai</td><td id="{TER" class="">Practicar SQL Oracle real; si la UNA proporciona otra versión, esa será la referencia final</td></tr><tr id="1910ae77-f50b-4271-8ed5-190614b3655a" dir="ltr"><td id="C]bI" class="">JDBC</td><td id=":?CW" class="">Driver Oracle compatible con JDK 21 y DB elegida</td><td id="{TER" class="">Oracle documenta ojdbc17 en la línea 26.x para JDK 21; usar dependencia Maven, no copiar JAR manual</td></tr><tr id="35cd93c0-ca96-4e90-84e9-4a3c35e76148" dir="ltr"><td id="C]bI" class="">Frontend</td><td id=":?CW" class="">React 19.3.x + TypeScript + Vite 8.x</td><td id="{TER" class="">La documentación React muestra 19.3; fijar el parche resuelto en package-lock.json</td></tr><tr id="2c807c67-4666-4147-8e1e-0103474410bc" dir="ltr"><td id="C]bI" class="">Node</td><td id=":?CW" class="">24 LTS</td><td id="{TER" class="">Verificar requisito de Vite y versión instalada antes de generar</td></tr><tr id="86450308-f85e-4728-aeba-7bac9cbed257" dir="ltr"><td id="C]bI" class="">IDE</td><td id=":?CW" class="">Visual Studio Code</td><td id="{TER" class="">Extension Pack for Java + Spring Boot Extension Pack + Oracle SQL Developer Extension</td></tr></tbody></table><p id="c5ef9202-14ee-4720-a303-1cb89f556ef8" class="" dir="auto"><strong>No mezclar tutoriales:</strong> Boot 4 usa starter webmvc en la documentación consultada; no copiar ciegamente dependencias de Boot 2/3. Los imports de validación y persistencia son jakarta.validation y jakarta.persistence. No actualizar Hibernate/Jackson individualmente.</p><p id="cd4ff785-7b9f-46f4-ba09-62fb12a113c1" class="" dir="auto">El índice Context7 contiene Boot 4.1.0 y React 19.3.1; un índice no garantiza ser el último parche. Para Boot se prioriza la versión estable observada en la página oficial; para frontend, registrar la resolución real con npm ls. Si Initializr ofrece una estable posterior, quedate con una sola versión durante toda la práctica y anotala.</p><h3 id="e6228862-1fcb-44a5-b158-4e172308666f" class="" dir="auto">Fuentes oficiales</h3><ul id="e14ef030-23e2-4332-9fd7-0a670bb0d3c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.spring.io/spring-boot/system-requirements.html">Spring Boot: requisitos y versiones</a></li></ul><ul id="2eaecfb7-5945-4863-bc0a-8326e7110790" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.spring.io/spring-boot/reference/data/sql.html">Spring Boot: SQL, JDBC y JPA</a></li></ul><ul id="acba0c1b-4dc7-4dca-abbd-29bd6b1c6142" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://start.spring.io/">Spring Initializr</a></li></ul><ul id="260d2ed8-bb16-41e6-a39c-ea31f36011d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://react.dev/versions">React: versiones</a></li></ul><ul id="5eba47b2-c2c2-43cb-bfad-e81ce07cd9d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://react.dev/learn/synchronizing-with-effects">React: efectos y sincronización</a></li></ul><ul id="b75c9b2a-6760-4c35-a399-14178b86198d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://vite.dev/guide/">Vite: instalación</a></li></ul><ul id="ff3b5819-e110-41ad-9a54-9d1fa6f4403a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://code.visualstudio.com/docs/java/java-spring-boot">Java y Spring en VS Code</a></li></ul><ul id="944cbf57-7355-480c-b7ca-db10c6d90225" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html">Oracle JDBC y descargas</a></li></ul><ul id="75ad2eb0-18f1-4de5-80dc-a48f65e367ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/jjdbc/JDBC-getting-started.html">Oracle JDBC 26ai: compatibilidad y primeros pasos</a></li></ul><ul id="3767ad45-8ff2-4cc3-9e30-ddd9bb15b4da" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinw/installing-oracle-database-xe.html">Oracle Free en Windows</a></li></ul><ul id="8c989300-dab9-47b4-8049-caa737578d08" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://dev.java/learn/language/oop/inheritance/">Java: herencia</a></li></ul><ul id="5192957e-6480-4c5b-8daa-8c7480ba3a5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://dev.java/learn/language/oop/inheritance/polymorphism/">Java: polimorfismo</a></li></ul><h2 id="3f7f7826-9aac-4a8b-9c75-1ea1cb86a0db" class="" dir="auto">3. Visualizadores interactivos</h2><p id="f913d108-2827-4d53-aff3-6d3084f0f4cd" class="" dir="auto">El primer visualizador permite variar usuario, inicio y duración. Predice el resultado antes de tocar los controles. Sus datos son ficticios y no se guardan. Su rango 08:00–20:00 es solamente una ventana visual, no una regla adicional del backend.</p><figure id="f6db052e-7887-4d2a-9e6c-c3b93ba1e74f" dir="ltr"><div class="source"><a href="campusreserva-simulador.html">attachment:0550440a-5582-4830-888b-4c6ee403894d:campusreserva-simulador.html</a></div></figure><p id="abd99450-9ff8-4f73-bff3-c5dca8a13b21" class="" dir="auto">El segundo recorre una petición real y muestra dónde intervienen POO, MVC, JPA, JDBC y Oracle.</p><figure id="4279f08b-8202-4b25-9461-e02682a5c91a" dir="ltr"><div class="source"><a href="campusreserva-arquitectura.html">attachment:5f3741bc-6b2b-4aa3-b899-fb8a9b9437e5:campusreserva-arquitectura.html</a></div></figure><h2 id="11a8e796-a2dd-44db-9bd8-137c927ab054" class="" dir="auto">4. Mapa de conceptos: dónde implementarlos y cómo demostrar dominio</h2><p id="47fbb7eb-bc2c-41f4-bd4a-6938775dd83d" class="" dir="auto">Los archivos indicados son destinos a implementar, no archivos ya creados.</p><table id="ecb343a4-d71a-419c-896e-7582d708ac30" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="368f9b8c-946d-4632-8dde-c62713a7e79a" dir="ltr"><th id="]?Iw" class="simple-table-header-color simple-table-header">Concepto</th><th id="lwrB" class="simple-table-header-color simple-table-header">Significado</th><th id="v&lt;YR" class="simple-table-header-color simple-table-header">Ubicación</th><th id="nj\[" class="simple-table-header-color simple-table-header">Prueba de dominio</th></tr></thead><tbody><tr id="77fa6e66-2cf2-43a5-a786-123a19216c6d" dir="ltr"><td id="]?Iw" class="">Encapsulación</td><td id="lwrB" class="">Proteger estado y validar cambios</td><td id="v&lt;YR" class="">Entidades y servicios</td><td id="nj\[" class="">Rechazar un equipo sin código desde API, no solo desde React</td></tr><tr id="bdfe074a-641a-4bb3-b548-a8fc9f24f544" dir="ltr"><td id="]?Iw" class="">Abstracción</td><td id="lwrB" class="">Exponer un contrato sin revelar detalles</td><td id="v&lt;YR" class="">PoliticaReserva</td><td id="nj\[" class="">Explicar por qué el servicio depende del contrato</td></tr><tr id="3eb43084-cc5e-41fa-bbb4-17a80668915d" dir="ltr"><td id="]?Iw" class="">Herencia</td><td id="lwrB" class="">Especializar comportamiento común</td><td id="v&lt;YR" class="">PoliticaEstudiante extends PoliticaReserva</td><td id="nj\[" class="">Agregar política de funcionario sin duplicar validación común</td></tr><tr id="ad201e95-9e9b-46c9-bddf-70a4c462861b" dir="ltr"><td id="]?Iw" class="">Sobreescritura</td><td id="lwrB" class="">Cambiar un método heredado</td><td id="v&lt;YR" class="">maxDuracion() con @Override</td><td id="nj\[" class="">Mostrar que depende del objeto real en ejecución</td></tr><tr id="ee58f7bc-6a25-43f6-a71d-7b0adaf993bf" dir="ltr"><td id="]?Iw" class="">Polimorfismo</td><td id="lwrB" class="">Invocar un contrato con comportamientos diferentes</td><td id="v&lt;YR" class="">politica.validar(inicio, fin)</td><td id="nj\[" class="">La misma reserva de 3 h falla para estudiante y pasa para docente</td></tr><tr id="0cfdcbbe-5953-4959-baf6-43fe7ba05f8d" dir="ltr"><td id="]?Iw" class="">Sobrecarga</td><td id="lwrB" class="">Mismo nombre, parámetros diferentes</td><td id="v&lt;YR" class="">ReservaConsultaService.buscar(usuarioId) y buscar(usuarioId, estado)</td><td id="nj\[" class="">Explicar resolución en compilación y por qué no basta cambiar retorno</td></tr><tr id="cbd7ea8e-aaea-4a27-b43c-1bc2c22a1609" dir="ltr"><td id="]?Iw" class="">Colecciones y enum</td><td id="lwrB" class="">Tipar conjuntos y opciones</td><td id="v&lt;YR" class="">List, TipoUsuario, EstadoReserva</td><td id="nj\[" class="">Rechazar tipo desconocido y evitar cadenas dispersas</td></tr><tr id="2e2bb83c-25d0-49c0-8a9e-ebbb6538674a" dir="ltr"><td id="]?Iw" class="">Excepciones</td><td id="lwrB" class="">Señalar fallos y traducirlos</td><td id="v&lt;YR" class="">exception/ y ApiExceptionHandler</td><td id="nj\[" class="">Distinguir 400, 404, 409 y 422</td></tr><tr id="d4c1bad6-65e5-44e8-b853-4ccf02ec8002" dir="ltr"><td id="]?Iw" class="">IDE/JDK/Maven</td><td id="lwrB" class="">Editar, compilar, ejecutar y depurar</td><td id="v&lt;YR" class="">VS Code + pom.xml</td><td id="nj\[" class="">Breakpoint, inspección de variables, test y build desde terminal</td></tr><tr id="0850b197-b31c-4957-b43f-f2d449e968de" dir="ltr"><td id="]?Iw" class="">SQL Oracle</td><td id="lwrB" class="">DDL, DML, claves y restricciones</td><td id="v&lt;YR" class="">database/01-schema.sql</td><td id="nj\[" class="">Recrear esquema y provocar una violación de FK</td></tr><tr id="f078cec5-d0d4-4e28-853b-09a668bbda9b" dir="ltr"><td id="]?Iw" class="">Diseño relacional</td><td id="lwrB" class="">Separar entidades y relaciones</td><td id="v&lt;YR" class="">USUARIO, EQUIPO, RESERVA</td><td id="nj\[" class="">Explicar cardinalidades y por qué no guardar listas de IDs</td></tr><tr id="d1812320-1979-4a3a-8629-d901c99a3bd2" dir="ltr"><td id="]?Iw" class="">JDBC</td><td id="lwrB" class="">API Java de conexión y SQL</td><td id="v&lt;YR" class=""><a href="http://ReporteJdbcDao.java">ReporteJdbcDao.java</a></td><td id="nj\[" class="">Escribir PreparedStatement, binds, ResultSet y cierre de recursos</td></tr><tr id="adea1fa0-c64c-48bf-88c8-df6ed3d15970" dir="ltr"><td id="]?Iw" class="">Transacción JDBC</td><td id="lwrB" class="">Unidad de commit/rollback</td><td id="v&lt;YR" class="">Ejercicio JdbcTransaccionDemo</td><td id="nj\[" class="">Provocar fallo y probar que no queda cambio parcial</td></tr><tr id="9a0668a0-7e70-4caa-badd-8cf14c8e0a75" dir="ltr"><td id="]?Iw" class="">Spring Boot</td><td id="lwrB" class="">Autoconfiguración y arranque</td><td id="v&lt;YR" class="">CampusReservaApplication</td><td id="nj\[" class="">Explicar qué aporta frente a Spring MVC</td></tr><tr id="ea892bb2-c4d5-4323-8ecb-d2b076010234" dir="ltr"><td id="]?Iw" class="">Spring MVC</td><td id="lwrB" class="">Procesamiento HTTP</td><td id="v&lt;YR" class="">controller/</td><td id="nj\[" class="">Explicar binding, @Valid y ResponseEntity</td></tr><tr id="356ec2a9-f13d-4aad-808f-36b94c8b3916" dir="ltr"><td id="]?Iw" class="">Spring Data JPA</td><td id="lwrB" class="">Repositorios sobre JPA/Hibernate</td><td id="v&lt;YR" class="">repository/</td><td id="nj\[" class="">Seguir SQL generado y distinguir JPA de JDBC</td></tr><tr id="0758729b-84dc-4dc4-ad46-b29ad0150381" dir="ltr"><td id="]?Iw" class="">MVC + capas</td><td id="lwrB" class="">Separar presentación, HTTP, negocio y persistencia</td><td id="v&lt;YR" class="">React / controller / service / repository</td><td id="nj\[" class="">Modificar regla sin modificar el controlador</td></tr><tr id="5a32e99e-d583-4890-a6f6-923ab895e455" dir="ltr"><td id="]?Iw" class="">Inyección de dependencias</td><td id="lwrB" class="">Recibir colaboradores</td><td id="v&lt;YR" class="">Constructores de servicios</td><td id="nj\[" class="">Sustituir repositorio en prueba sin crear conexiones</td></tr><tr id="c87f29d8-1c39-4b7f-9247-23ecc37d541e" dir="ltr"><td id="]?Iw" class="">DTO</td><td id="lwrB" class="">Contrato externo separado de entidad</td><td id="v&lt;YR" class="">dto/</td><td id="nj\[" class="">Evitar exponer toda una relación JPA en JSON</td></tr><tr id="88618173-2f61-4c66-9636-2f3698d445af" dir="ltr"><td id="]?Iw" class="">React</td><td id="lwrB" class="">Componentes, props, estado y efectos</td><td id="v&lt;YR" class="">pages/ y components/</td><td id="nj\[" class="">Formularios controlados, key estable, loading/error/empty</td></tr><tr id="bc7e8391-24b3-4a09-8346-34afa42223a4" dir="ltr"><td id="]?Iw" class="">HTTP y asincronía</td><td id="lwrB" class="">Solicitudes y estados de red</td><td id="v&lt;YR" class="">api/client.ts</td><td id="nj\[" class="">fetch no rechaza por 409: comprobar response.ok</td></tr><tr id="5778cf21-a049-453f-a74c-4c60c4317904" dir="ltr"><td id="]?Iw" class="">Concurrencia</td><td id="lwrB" class="">Evitar dos escrituras incompatibles</td><td id="v&lt;YR" class="">ReservaService transaccional</td><td id="nj\[" class="">Dos solicitudes simultáneas: una 201, otra 409</td></tr><tr id="81a07e8e-4518-4a4d-8a3f-d283ff64e93e" dir="ltr"><td id="]?Iw" class="">Pruebas</td><td id="lwrB" class="">Evidencia repetible</td><td id="v&lt;YR" class="">src/test y recorrido manual</td><td id="nj\[" class="">Casos de límite, rollback, conflictos y persistencia</td></tr></tbody></table><p id="591379b1-82cf-4c59-bfe8-2fb322f5323a" class="" dir="auto"><strong>Autoevaluación por concepto:</strong> 0 no lo explico; 1 lo explico con notas; 2 lo implemento con ayuda; 3 lo implemento, pruebo y modifico sin ayuda. No marques “dominado” hasta nivel 3 en POO, SQL, JDBC y el recorrido completo.</p><h2 id="b8e4e6f3-e0fd-4506-b873-9d6796666fdd" class="" dir="auto">5. Arquitectura y estructura</h2><p id="d38ca0d9-cd33-46bf-b8ab-b9c508f01974" class="" dir="auto">Un backend monolítico y una SPA. React cumple la función de presentación; Spring MVC expone controladores REST que devuelven JSON. No hay una vista Thymeleaf renderizada por el servidor. Service y Repository son capas adicionales: no son los tres nombres de MVC.</p><table id="603ddd30-bd6c-4102-a473-8d11d060b851" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="2832b9aa-0a66-4397-974e-e7ae6c34a240" dir="ltr"><th id="X@A@" class="simple-table-header-color simple-table-header">Ruta</th><th id="v{&gt;Q" class="simple-table-header-color simple-table-header">Responsabilidad</th></tr></thead><tbody><tr id="17520cee-00ba-44e9-a414-588d2a637bec" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/<a href="http://CampusReservaApplication.java">CampusReservaApplication.java</a></td><td id="v{&gt;Q" class="">Clase principal en paquete raíz</td></tr><tr id="c8ae3227-309a-45a8-98b1-6e73ac30b252" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/controller/</td><td id="v{&gt;Q" class="">Contrato HTTP</td></tr><tr id="db5714dc-b810-4385-ba5d-7e9f06b82829" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/service/</td><td id="v{&gt;Q" class="">Reglas y transacciones</td></tr><tr id="d8c50960-bcb6-47fa-8be9-affae6aa1811" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/domain/politica/</td><td id="v{&gt;Q" class="">POO independiente de HTTP</td></tr><tr id="d7ee0dc3-70ef-410c-9799-c197528bd855" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/entity/</td><td id="v{&gt;Q" class="">Mapeo JPA</td></tr><tr id="f139aedc-a104-4c73-ae9d-fadb4ca1060b" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/repository/</td><td id="v{&gt;Q" class="">Consultas JPA</td></tr><tr id="00baac22-7bfa-4c1d-809c-3513afb63cf6" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/jdbc/</td><td id="v{&gt;Q" class="">Reporte con JDBC explícito</td></tr><tr id="ed649149-715e-4f7b-8087-d025f942b989" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/dto/</td><td id="v{&gt;Q" class="">Requests y responses</td></tr><tr id="d9bb5e03-9a0f-464c-a3ba-8a28c7fd76b0" dir="ltr"><td id="X@A@" class="">backend/src/main/java/cr/ac/practica/campusreserva/exception/</td><td id="v{&gt;Q" class="">Excepciones y traducción HTTP</td></tr><tr id="64c8ef88-347c-411a-baa4-e83e23fd6562" dir="ltr"><td id="X@A@" class="">backend/src/main/resources/<a href="http://application.properties">application.properties</a></td><td id="v{&gt;Q" class="">Configuración sin secretos</td></tr><tr id="e127a506-ff42-4e99-a979-1c155468d16f" dir="ltr"><td id="X@A@" class="">backend/src/test/java/</td><td id="v{&gt;Q" class="">Pruebas</td></tr><tr id="4fe07e3a-94e9-4828-a557-e586414f54f1" dir="ltr"><td id="X@A@" class="">frontend/src/pages/</td><td id="v{&gt;Q" class="">Equipos, usuarios, reservas y reporte</td></tr><tr id="0b9b4ea5-92b7-4ce3-a507-5193d1c3385d" dir="ltr"><td id="X@A@" class="">frontend/src/components/</td><td id="v{&gt;Q" class="">Formularios y listas</td></tr><tr id="1e58ce2d-8333-4c79-a3ec-eabd9f626155" dir="ltr"><td id="X@A@" class="">frontend/src/api/</td><td id="v{&gt;Q" class="">Cliente HTTP</td></tr><tr id="054aec7e-69b8-4da8-a914-658a05635317" dir="ltr"><td id="X@A@" class="">database/</td><td id="v{&gt;Q" class="">SQL y datos sintéticos</td></tr><tr id="c1bdfe50-b718-4b42-bbc0-f63f189b6214" dir="ltr"><td id="X@A@" class="">docs/</td><td id="v{&gt;Q" class="">Decisiones, versiones y evidencia</td></tr></tbody></table><p id="e43421bf-366f-4d03-a786-8ba15ca4c102" class="" dir="auto">No hagás heredar las entidades JPA solo para demostrar herencia: las políticas tienen una razón real para variar y se prueban sin base de datos.</p><h2 id="56c48d1f-d1bc-4a29-a322-f70a6532acdb" class="" dir="auto">6. Paso 1 — Preparar VS Code y el entorno (1–2 h)</h2><p id="c9c0de2b-943c-499c-b4ef-a1fdc1620e0d" class="" dir="auto">Estimaciones de estudio, no promesas; instalar Oracle puede necesitar tiempo adicional.</p><ol type="1" id="48f01c0d-5365-4b93-9cb8-bbf6356622df" class="numbered-list" start="1" dir="auto"><li>Instalá JDK 21 y configurá JAVA_HOME hacia la carpeta del JDK.</li></ol><ol type="1" id="12dfee26-e6db-4f1d-9e49-b6599c63b689" class="numbered-list" start="2" dir="auto"><li>Instalá las extensiones Java, Spring Boot y Oracle SQL Developer.</li></ol><ol type="1" id="73282dc4-1ba5-400a-9a5c-556b3eab226d" class="numbered-list" start="3" dir="auto"><li>En VS Code ejecutá “Java: Configure Java Runtime” y verificá el JDK del proyecto.</li></ol><ol type="1" id="a720f698-3dac-448b-8ef0-0245e9ccca51" class="numbered-list" start="4" dir="auto"><li>Verificá en una terminal nueva:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="039bdc1c-5e49-4688-b46f-d8f7a9160409" class="code code-wrap" data-notion-code-syntax="powershell"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">java -version
+javac -version
+node --version
+npm --version</code></pre><ol type="1" id="3dc54d93-c92b-4f73-908e-b436a4c5e26b" class="numbered-list" start="5" dir="auto"><li>Generá backend con Initializr: Maven, Java, Jar, Java 21, grupo <a href="http://cr.ac">cr.ac</a>.practica, artefacto campusreserva. Dependencias: Spring Web, Spring Data JPA, Validation y Oracle Driver. Conservá Maven Wrapper.</li></ol><ol type="1" id="1425e1a3-da6c-4979-a9cd-5b97dae281e7" class="numbered-list" start="6" dir="auto"><li>Elegí Boot 4.1.2 si está disponible. Comprobá los artefactos generados: starter-webmvc, starter-data-jpa y starter-validation. Conservá dependencias de pruebas generadas; no copiar imports de tests de versiones anteriores.</li></ol><ol type="1" id="05dbd837-2fc7-48c9-a443-89d075ffa060" class="numbered-list" start="7" dir="auto"><li>Antes de agregar tus entidades, completá Oracle y datasource de los pasos siguientes: el starter JPA requiere conexión configurada.</li></ol><ol type="1" id="afa3f63a-ef8f-4387-9131-b2c96bb33efc" class="numbered-list" start="8" dir="auto"><li>Registrá java -version, .\mvnw.cmd -version y npm ls react react-dom vite en docs/<a href="http://versiones.md">versiones.md</a>.</li></ol><p id="1e26a8b5-ea04-4451-8515-71ad51d02a30" class="" dir="auto"><strong>Evidencia:</strong> abrir un proyecto Java, ejecutar un test y detenerse en un breakpoint. VS Code es el editor; JDK compila y ejecuta; Maven resuelve dependencias y organiza el build.</p><h2 id="d58f2b87-ca4f-4be0-a564-98d596a3c479" class="" dir="auto">7. Paso 2 — Oracle y diseño relacional (2–3 h)</h2><p id="c1977ea5-f1fa-4368-9beb-2579a8cffebf" class="" dir="auto">Si ya tenés Oracle, usalo y verificá su versión. Si instalás Oracle Free nativo, revisá primero la compatibilidad de tu edición de Windows: la guía oficial consultada excluye Windows Home. En ese caso usá Oracle Free en un entorno Linux/WSL2 compatible en lugar de improvisar modificaciones al instalador. No desinstalés otra base con datos para hacer la práctica.</p><p id="be2110bd-1fd9-499a-b5b2-ae0d1cdfcda6" class="" dir="auto">Conectate desde SQL Developer al servicio de la PDB, habitualmente <a href="http://localhost:1521/FREEPDB1">localhost:1521/FREEPDB1</a>; confirmá el nombre de tu instalación. Como administrador de esa PDB creá un usuario local CAMPUS_APP con CREATE SESSION, CREATE TABLE, CREATE SEQUENCE y una cuota limitada en USERS. Las columnas IDENTITY crean un generador de secuencia; si falta CREATE SEQUENCE, CREATE TABLE puede fallar con ORA-01031. No ejecutes la aplicación con SYS/SYSTEM. No guardés contraseñas reales en scripts versionados.</p><p id="ff6c6e19-9e38-4ec1-83fd-2b5d27dc0c18" class="" dir="auto">Guardá este esquema como database/01-schema.sql y ejecutalo conectado como CAMPUS_APP:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" integrity="sha512-sijCOJblSCXYYmXdwvqV0tak8QJW5iy2yLB1wAbbLc3OOIueqymizRFWUS/mwKctnzPKpNdPJV3aK1zlDMJmXQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="fe59b08b-0188-4014-ac7a-8f8fb60171c1" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">CREATE TABLE usuario (
+  id NUMBER(19) GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  nombre VARCHAR2(120 CHAR) NOT NULL,
+  correo VARCHAR2(180 CHAR) NOT NULL,
+  tipo VARCHAR2(20 CHAR) NOT NULL,
+  activo NUMBER(1) DEFAULT 1 NOT NULL,
+  CONSTRAINT uq_usuario_correo UNIQUE (correo),
+  CONSTRAINT ck_usuario_tipo CHECK (tipo IN (&#x27;ESTUDIANTE&#x27;,&#x27;DOCENTE&#x27;)),
+  CONSTRAINT ck_usuario_activo CHECK (activo IN (0,1))
+);
+
+CREATE TABLE equipo (
+  id NUMBER(19) GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  codigo VARCHAR2(30 CHAR) NOT NULL,
+  nombre VARCHAR2(120 CHAR) NOT NULL,
+  activo NUMBER(1) DEFAULT 1 NOT NULL,
+  CONSTRAINT uq_equipo_codigo UNIQUE (codigo),
+  CONSTRAINT ck_equipo_activo CHECK (activo IN (0,1))
+);
+
+CREATE TABLE reserva (
+  id NUMBER(19) GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  usuario_id NUMBER(19) NOT NULL,
+  equipo_id NUMBER(19) NOT NULL,
+  inicio TIMESTAMP NOT NULL,
+  fin TIMESTAMP NOT NULL,
+  estado VARCHAR2(12 CHAR) DEFAULT &#x27;ACTIVA&#x27; NOT NULL,
+  CONSTRAINT fk_reserva_usuario FOREIGN KEY (usuario_id) REFERENCES usuario(id),
+  CONSTRAINT fk_reserva_equipo FOREIGN KEY (equipo_id) REFERENCES equipo(id),
+  CONSTRAINT ck_reserva_fechas CHECK (fin &gt; inicio),
+  CONSTRAINT ck_reserva_estado CHECK (estado IN (&#x27;ACTIVA&#x27;,&#x27;CANCELADA&#x27;))
+);
+CREATE INDEX ix_reserva_equipo_horario
+  ON reserva (equipo_id, estado, inicio, fin);
+CREATE INDEX ix_reserva_usuario ON reserva (usuario_id);</code></pre><p id="30f7debf-7a57-4a1a-bd95-82291c9697b3" class="" dir="auto">Cardinalidades: un usuario tiene muchas reservas; un equipo tiene muchas reservas; cada reserva pertenece a exactamente un usuario y un equipo. No repetimos nombre/correo del usuario en reserva. No hay borrado en cascada.</p><p id="83639a79-c02c-44f5-8f29-1df1dc3fbc8b" class="" dir="auto">Normalizá correo a minúsculas y código a mayúsculas antes de persistir. La base garantiza unicidad exacta; si querés soportar escrituras externas con normalización obligatoria, agregá constraints o índices funcionales como extensión.</p><ul id="410de78d-8eb8-4e29-9c12-71f1eb7656ee" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Crear 2 usuarios y 3 equipos sintéticos y hacer COMMIT.</span><div class="indented"></div></li></ul><ul id="b36883b7-5e39-4f99-85ae-358d61a4a59b" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Ejecutar SELECT, INSERT, UPDATE y DELETE sobre un equipo sin historial.</span><div class="indented"></div></li></ul><ul id="003f4c0f-dd56-4f24-8da9-4c8e65ee7e2d" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Probar correo duplicado, tipo inválido y FK inexistente.</span><div class="indented"></div></li></ul><ul id="e27de0da-cd6c-48f5-b63b-eee5f6de4bae" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Hacer JOIN de reserva, usuario y equipo.</span><div class="indented"></div></li></ul><ul id="dbc2d912-6688-43a9-a828-dadb3458834e" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Explicar por qué UNIQUE(equipo_id, inicio) no impide todos los solapamientos.</span><div class="indented"></div></li></ul><p id="2ea6c0f7-9ea0-41aa-8c98-1961015511ae" class="" dir="auto"><strong>Evidencia:</strong> scripts reproducibles, consultas y errores esperados anotados. Recordá que DDL Oracle provoca commits implícitos: no lo mezcles con el ejercicio de rollback de DML.</p><h2 id="ad3c17e9-12f4-4acb-b261-b391362d3a00" class="" dir="auto">8. Paso 3 — POO sin Spring (2 h)</h2><p id="91af673e-85a8-47af-8088-9988c5d3c868" class="" dir="auto">Implementá primero estas clases en archivos separados. Son un punto de partida; completá nombres de paquete, imports y pruebas:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" integrity="sha512-xKcnbsdT0KMoA4yrozkqZM1XJVTrPsjdQwvigxlAlxEDu8YDvC/jl+LfVqn0fY3Vs6m2y4a89JCHEIA/Z9zpmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="26e58de2-33f9-42d2-acd6-db69d508d05f" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">public abstract class PoliticaReserva {
+    public abstract Duration maxDuracion();
+
+    public void validar(LocalDateTime inicio, LocalDateTime fin) {
+        if (inicio == null || fin == null || !fin.isAfter(inicio)) {
+            throw new IllegalArgumentException(&quot;Intervalo inválido&quot;);
+        }
+        if (Duration.between(inicio, fin).compareTo(maxDuracion()) &gt; 0) {
+            throw new IllegalArgumentException(&quot;Duración excedida&quot;);
+        }
+    }
+}
+
+public final class PoliticaEstudiante extends PoliticaReserva {
+    @Override
+    public Duration maxDuracion() {
+        return Duration.ofHours(2);
+    }
+}
+
+public final class PoliticaDocente extends PoliticaReserva {
+    @Override
+    public Duration maxDuracion() {
+        return Duration.ofHours(4);
+    }
+}</code></pre><p id="2e5c2542-4ad6-48cd-87a5-6282a48b79e2" class="" dir="auto">Usá import java.time.Duration y java.time.LocalDateTime. En la integración reemplazá el error de duración por una excepción de negocio propia traducida a 422; no traduzcas todo IllegalArgumentException indiscriminadamente.</p><p id="d98241ad-a9a5-4696-9596-e771c72414e0" class="" dir="auto"><strong>Demostración:</strong> una variable PoliticaReserva que referencia PoliticaDocente admite 3 horas. Con PoliticaEstudiante, la misma llamada falla. El switch/factory elige una implementación una sola vez usando el tipo persistido del usuario, no un máximo enviado por el frontend.</p><p id="9e647f37-5edc-4991-ba46-70618bf4090f" class="" dir="auto"><strong>Sobrecarga:</strong> en ReservaConsultaService implementá buscar(Long usuarioId), que delega en buscar(Long usuarioId, EstadoReserva estado); el primer método busca todos los estados. No confundás esto con @Override ni lo agregués artificialmente como dos endpoints idénticos.</p><ul id="699ac1fa-bdc0-46c2-bd2a-525f1299e695" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Probar estudiante 2 h válido y 2 h 1 min inválido.</span><div class="indented"></div></li></ul><ul id="ed2b4a0e-5971-4fd7-a040-060d297a4f1d" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Probar docente 4 h válido y 4 h 1 min inválido.</span><div class="indented"></div></li></ul><ul id="3f17ad2a-f941-484e-b566-1db0bac11376" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Probar fin anterior/igual a inicio.</span><div class="indented"></div></li></ul><ul id="72c59a96-25e7-4043-8e03-a7d953b09a6b" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Agregar temporalmente una tercera política y explicar qué código cambia.</span><div class="indented"></div></li></ul><h2 id="f4e9f06c-1466-4ff6-9124-0a2aae06a14f" class="" dir="auto">9. Paso 4 — Conectar Spring y construir CRUD (3–4 h)</h2><p id="a21e5fe1-8906-476a-ac72-2989f3de128d" class="" dir="auto">Configurá <a href="http://application.properties">application.properties</a>:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="f86d9c91-092f-4f5e-a156-52472abfcac9" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+server.address=127.0.0.1</code></pre><p id="c4dc48af-925f-47be-b676-816789fd6111" class="" dir="auto">Definí DB_URL=jdbc:oracle:thin:@//<a href="http://localhost:1521/FREEPDB1">localhost:1521/FREEPDB1</a> y DB_USER=CAMPUS_APP en tu entorno de desarrollo, con DB_PASSWORD real solo en la configuración privada. Spring no carga automáticamente un archivo .env por existir. Reiniciá la terminal/proceso al cambiar variables.</p><p id="af470b60-c18b-4db2-89e2-10844c6918ad" class="" dir="auto">Confirmá la dependencia JDBC real con .\mvnw.cmd dependency:tree. Preferí el driver compatible administrado por el BOM; si elegís ojdbc17 explícitamente y el BOM no lo administra, fijá una versión compatible publicada en Maven Central. No mezcles dos drivers Oracle.</p><ol type="1" id="836fab9c-5a20-4db7-949f-783969d4ac83" class="numbered-list" start="1" dir="auto"><li>Mapeá Usuario, Equipo y Reserva con @Entity, @Table, @Id y GenerationType.IDENTITY.</li></ol><ol type="1" id="be9fb6e7-c6ed-40f6-87fa-8f1b6596c587" class="numbered-list" start="2" dir="auto"><li>Para activo NUMBER(1), usá un mapeo numérico explícito/converter coherente con la DDL; no asumás BOOLEAN nativo en versiones viejas.</li></ol><ol type="1" id="587a1d18-b212-493d-8f59-2fcaec262ada" class="numbered-list" start="3" dir="auto"><li>En Reserva, relaciones @ManyToOne(fetch = LAZY); enums con @Enumerated(STRING).</li></ol><ol type="1" id="3b001132-be3b-404b-ae67-b8ab209c10e8" class="numbered-list" start="4" dir="auto"><li>Creá JpaRepository para cada entidad.</li></ol><ol type="1" id="a9340ab6-b546-4569-b232-19b8e8cc841e" class="numbered-list" start="5" dir="auto"><li>Creá requests con @NotBlank, @Size, @Email, @NotNull y @Valid en el controlador.</li></ol><ol type="1" id="52063694-2ad8-47d8-86ab-5bd68b033bbc" class="numbered-list" start="6" dir="auto"><li>Escribí EquipoService con inyección por constructor. Guardá transacciones de escritura allí.</li></ol><ol type="1" id="10ef292c-e37e-4447-9d2c-c66424dc9aa9" class="numbered-list" start="7" dir="auto"><li>Agregá DTOs de salida y convertí entidades mientras la transacción esté abierta.</li></ol><ol type="1" id="57bdea9e-4b06-4e08-80f5-f28d3b3ebfb0" class="numbered-list" start="8" dir="auto"><li>Implementá ApiExceptionHandler con @RestControllerAdvice: códigos estables, mensaje útil y errores de campos; nunca devolver stack traces ni detalles SQL.</li></ol><ol type="1" id="a124f082-73fd-4c28-85ff-6a7656c4087b" class="numbered-list" start="9" dir="auto"><li>Repetí el patrón para Usuario. Controlá FK/UNIQUE también si hay carreras: una consulta previa no sustituye la restricción de base.</li></ol><ol type="1" id="292d2b1c-0d89-4680-a8a3-4b1501e87929" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>Ejecutá .\mvnw.cmd test y .\mvnw.cmd spring-boot:run.</li></ol><table id="19cf9bf2-e71c-4c6a-b4fc-7e2d1e7e04bf" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="92a580c4-25d3-4dfb-82fb-b15882425f79" dir="ltr"><th id="bPCJ" class="simple-table-header-color simple-table-header">Operación</th><th id="zYof" class="simple-table-header-color simple-table-header">Endpoint</th><th id="txbS" class="simple-table-header-color simple-table-header">Resultado</th></tr></thead><tbody><tr id="3cf2c19c-f5be-4c9b-a0a8-157af0934248" dir="ltr"><td id="bPCJ" class="">Crear</td><td id="zYof" class="">POST /api/equipos</td><td id="txbS" class="">201 + Location + DTO</td></tr><tr id="8b1b0345-6b85-4c97-99ea-283bca11c938" dir="ltr"><td id="bPCJ" class="">Listar</td><td id="zYof" class="">GET /api/equipos?page=0&amp;size=20</td><td id="txbS" class="">200, DTO de página; tamaño máximo 100</td></tr><tr id="9de4d2b9-070e-4988-93c9-80a84c5c44e2" dir="ltr"><td id="bPCJ" class="">Consultar</td><td id="zYof" class="">GET /api/equipos/{id}</td><td id="txbS" class="">200 o 404</td></tr><tr id="5cea3b76-533e-4d32-b2be-37050824628c" dir="ltr"><td id="bPCJ" class="">Editar</td><td id="zYof" class="">PUT /api/equipos/{id}</td><td id="txbS" class="">200 o 404; no convertirlo en alta implícita</td></tr><tr id="1ebaeae1-dcc1-49e7-bbb5-72ef6b92b15c" dir="ltr"><td id="bPCJ" class="">Eliminar</td><td id="zYof" class="">DELETE /api/equipos/{id}</td><td id="txbS" class="">204, 404 o 409 por historial</td></tr><tr id="b5add250-c388-43a9-a685-864581cbfb29" dir="ltr"><td id="bPCJ" class="">Usuarios</td><td id="zYof" class="">Mismas operaciones bajo /api/usuarios</td><td id="txbS" class="">Mismas convenciones</td></tr></tbody></table><p id="635a2fee-ad27-446a-b5d9-aa7069798364" class="" dir="auto"><strong>Evidencia:</strong> colección .http o comandos de prueba con happy path, 400, 404, 409 y persistencia tras reinicio. Paginá con orden estable por ID; no serialices Page o entidades como contrato público sin decidir su forma.</p><h2 id="8094daaf-0025-479b-ae38-071a1933c626" class="" dir="auto">10. Paso 5 — Reservas, reglas y concurrencia (3 h)</h2><p id="6ccd361f-24c2-48ad-a912-1a2b0c7f3b21" class="" dir="auto">Implementá POST /api/reservas con usuarioId, equipoId, inicio y fin. El cliente no decide estado, tipo de usuario ni duración máxima.</p><p id="676b1464-8563-43b6-a084-946bd103ff15" class="" dir="auto">Dentro de ReservaService.crear, anotado @Transactional:</p><ol type="1" id="2a7e6e13-237c-4a04-a816-0a6e4fb664f7" class="numbered-list" start="1" dir="auto"><li>Validar formato/intervalo y obtener usuario activo.</li></ol><ol type="1" id="290933a7-4112-400b-887e-483686df7b27" class="numbered-list" start="2" dir="auto"><li>Obtener y bloquear el equipo por ID con @Lock(LockModeType.PESSIMISTIC_WRITE) en un método de repositorio; si no existe, 404.</li></ol><ol type="1" id="fde31154-cc57-42ab-a7bd-4c661988526f" class="numbered-list" start="3" dir="auto"><li>Verificar que el equipo está activo.</li></ol><ol type="1" id="301fd19a-fadd-4fca-8f00-5ac6b0614e2a" class="numbered-list" start="4" dir="auto"><li>Validar inicio con un Clock inyectado configurado para America/Costa_Rica; permite tests deterministas.</li></ol><ol type="1" id="8d131218-4c39-42e3-aa24-382841c0bd0e" class="numbered-list" start="5" dir="auto"><li>Seleccionar la política por tipo persistido y validar duración.</li></ol><ol type="1" id="3dcf0352-df0b-452d-aa7f-c8c83d5aa11b" class="numbered-list" start="6" dir="auto"><li>Consultar solapamiento ACTIVO con los dos límites estrictos.</li></ol><ol type="1" id="f0b8fef7-d81c-4966-9c29-8a4f73a6a573" class="numbered-list" start="7" dir="auto"><li>Si existe, lanzar ConflictoReservaException, excepción de ejecución, y devolver 409.</li></ol><ol type="1" id="a008450f-0157-4bdb-85a6-e2b23dbb0080" class="numbered-list" start="8" dir="auto"><li>Guardar y devolver DTO; el commit ocurre antes de que el controlador termine su respuesta.</li></ol><p id="2c36fefe-4620-4174-b9e0-e2f817c7bfa9" class="" dir="auto"><strong>Consulta conceptual JPQL:</strong></p><pre id="c6e5ed0e-254f-4f75-bd9a-3418465e6351" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">select count(r) from Reserva r
+where r.equipo.id = :equipoId
+  and r.estado = :estado
+  and r.inicio &lt; :fin
+  and r.fin &gt; :inicio</code></pre><p id="7b27700e-67a6-408c-9b58-444a86c60ca0" class="" dir="auto">No es SQL Oracle: Reserva es entidad y r.equipo es relación. Practicá escribir también su equivalente SQL.</p><p id="456482a9-8e86-423a-8cc1-68002246033e" class="" dir="auto"><strong>Por qué bloquear equipo:</strong> si no hay reservas, no hay una fila de reserva que bloquear. Dos solicitudes pueden leer “cero” e insertar ambas. Bloquear el mismo equipo antes de consultar serializa este caso. @Transactional por sí sola, con aislamiento habitual, no lo resuelve.</p><p id="80716342-f8f0-48f5-907e-8c2395394e56" class="" dir="auto">En cancelación, adquirí también el bloqueo del equipo antes de cambiar estado. Si implementás desactivar equipo concurrentemente, usá el mismo protocolo. Para impedir desactivar usuarios mientras reservan, extendé el protocolo con bloqueo de usuario antes del equipo y mantené siempre ese orden. El MVP debe documentar cualquier operación administrativa que no proteja concurrentemente.</p><p id="93170297-4c5c-4551-b3e2-251cc4227044" class="" dir="auto">GET /api/reservas permite usuarioId y estado; GET /api/reservas/{id} consulta; PATCH /api/reservas/{id}/cancelacion cancela.</p><p id="07fe1846-8eff-46b7-a6d8-2d96b6e2c7b2" class="" dir="auto"><strong>Pruebas obligatorias:</strong> idéntica, contenida, contenedora, solapamiento izquierdo/derecho, adyacente y cancelada. Dos llamadas simultáneas contra Oracle real deben dejar una sola reserva activa. Un test con H2 no demuestra el comportamiento de Oracle.</p><h2 id="c38c55ed-b9cd-474b-a07d-d3fb1df0b082" class="" dir="auto">11. Paso 6 — JDBC explícito (2–3 h)</h2><p id="1a6b0650-a275-4874-85c4-6192bee4efd2" class="" dir="auto">Construí GET /api/reportes/uso-equipos?desde=...&amp;hasta=... con un DAO de solo lectura. Cuenta reservas activas que empiezan dentro de [desde,hasta); no mide porcentaje de ocupación.</p><p id="0e6fead9-58d0-4ba9-8e55-2e5befeb1a14" class="" dir="auto">La consulta mantiene equipos con cero reservas:</p><pre id="7b2f4087-5995-4246-b778-108ca9d4db95" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">SELECT e.id, e.nombre, COUNT(r.id) AS total
+FROM equipo e
+LEFT JOIN reserva r
+  ON r.equipo_id = e.id
+ AND r.estado = &#x27;ACTIVA&#x27;
+ AND r.inicio &gt;= ?
+ AND r.inicio &lt; ?
+GROUP BY e.id, e.nombre
+ORDER BY e.id</code></pre><p id="e7a64ea7-6e67-47a0-a0f1-c4c883334193" class="" dir="auto">En ReporteJdbcDao recibí DataSource por constructor. El siguiente patrón es JDBC directo; completá el DTO y manejo de SQLException:</p><pre id="e5e9dea3-3508-4529-bc08-02f54002452b" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">try (Connection cn = dataSource.getConnection();
+     PreparedStatement ps = cn.prepareStatement(sql)) {
+    ps.setTimestamp(1, Timestamp.valueOf(desde));
+    ps.setTimestamp(2, Timestamp.valueOf(hasta));
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            // Mapear id, nombre, total a un DTO.
+        }
+    }
+}</code></pre><p id="f842b492-5ac9-44ff-a615-1666b9914fbd" class="" dir="auto">No concatenés parámetros de usuario. Connection, PreparedStatement y ResultSet tienen que cerrarse. Este reporte usa su propia conexión de lectura; no lo hagás pasar como parte de una transacción JPA existente. Para compartir una transacción Spring usarías JdbcTemplate/DataSourceUtils y el mismo datasource, como ampliación.</p><p id="838a2220-cec0-42cf-8d15-76cc32004efe" class="" dir="auto"><strong>Ejercicio separado de transacciones:</strong> una clase Java JDBC sin JPA:</p><ol type="1" id="ce7d5c84-4e43-490c-b277-6858bdd078f2" class="numbered-list" start="1" dir="auto"><li>Obtener Connection y llamar setAutoCommit(false).</li></ol><ol type="1" id="bc66341e-eb6e-4b7f-afb2-e3f368e4b9b5" class="numbered-list" start="2" dir="auto"><li>Insertar dos equipos con códigos distintos en una misma transacción; commit.</li></ol><ol type="1" id="d64c1c74-4a81-4477-9401-4855f01d1dd3" class="numbered-list" start="3" dir="auto"><li>Repetir con un segundo código duplicado para provocar SQLException.</li></ol><ol type="1" id="62b50a15-9311-4e29-baa1-d6f07018c5d2" class="numbered-list" start="4" dir="auto"><li>En el catch, rollback antes de cerrar/reutilizar conexión y propagar el error.</li></ol><ol type="1" id="87055359-19df-4883-ac90-2c7e40920bd5" class="numbered-list" start="5" dir="auto"><li>Consultar desde otra conexión y demostrar que el primer INSERT de la transacción fallida tampoco quedó.</li></ol><ol type="1" id="8252ea9f-633c-4da3-af7b-88b66df33036" class="numbered-list" start="6" dir="auto"><li>Restaurar el estado de autoCommit si reutilizás la conexión, después de finalizar commit/rollback.</li></ol><p id="ef4ce5e6-5ff9-4ae7-9e3b-45a18ffc1a77" class="" dir="auto"><strong>Comprobación:</strong> explicar executeQuery frente a executeUpdate, los índices de parámetros desde 1, placeholders para valores y por qué un nombre de columna no se parametriza igual.</p><h2 id="abadcf94-4b43-421a-8325-f091f805b6a7" class="" dir="auto">12. Paso 7 — React (3–4 h)</h2><p id="2e4711c8-6cfe-4424-9304-ad8bc3495a70" class="" dir="auto">Desde la carpeta raíz:</p><pre id="f0de9e59-0fd5-4e8c-916a-9589f495ef4a" class="code code-wrap" data-notion-code-syntax="powershell"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm ls react react-dom vite
+npm run dev</code></pre><p id="d95c67bd-95df-4416-92a6-69d0a243b7f4" class="" dir="auto">Registrá las versiones y conservá package-lock.json; luego usar npm ci para reinstalar. La generación “latest” es solo para el inicio; no actualizar a mitad del estudio.</p><ol type="1" id="8301d21d-b788-48fa-bb37-0aecc536b76a" class="numbered-list" start="1" dir="auto"><li>Crear EquiposPage, EquipoForm y EquipoList.</li></ol><ol type="1" id="aaef72c5-0ea7-4b72-93d4-f1bcb62064e0" class="numbered-list" start="2" dir="auto"><li>Formularios controlados con useState; labels accesibles y errores junto al campo.</li></ol><ol type="1" id="dc9d5a7f-c7ed-4810-b8b1-bb1dd493be99" class="numbered-list" start="3" dir="auto"><li>Centralizar fetch en api/client.ts. Comprobar response.ok; 204 no contiene JSON.</li></ol><ol type="1" id="afc400e8-ac27-4263-81a3-db1294788eef" class="numbered-list" start="4" dir="auto"><li>Configurar proxy de Vite para /api hacia <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a> y usar URLs relativas. Alternativa: CORS limitado a <a href="http://localhost:5173">http://localhost:5173</a>; no usar wildcard con credenciales.</li></ol><ol type="1" id="ec7b2305-509a-4da3-bbcc-9da6467ca44c" class="numbered-list" start="5" dir="auto"><li>Implementar estados loading, error, empty y success. Deshabilitar submit mientras envía.</li></ol><ol type="1" id="4445fb04-76bd-46f2-9f4c-e2c1d501d95f" class="numbered-list" start="6" dir="auto"><li>Para cargas en useEffect, cleanup con AbortController o ignorar resultados obsoletos. No disparar POST desde un efecto.</li></ol><ol type="1" id="41c1c3f8-c991-4cf9-ad47-5cf15ed6a070" class="numbered-list" start="7" dir="auto"><li>Usar ID como key, no índice. Reconsultar lista tras mutaciones.</li></ol><ol type="1" id="2f933306-9b81-4304-b193-6b10a5c6b76d" class="numbered-list" start="8" dir="auto"><li>Repetir usuarios; formulario de reserva con selects de usuario/equipo y datetime-local.</li></ol><ol type="1" id="d6b2ddec-406f-4d37-b906-2963e456d1af" class="numbered-list" start="9" dir="auto"><li>Mostrar 409 “El equipo ya está reservado en ese horario” y 422 de política.</li></ol><ol type="1" id="6950ce37-5b8d-4ccd-ac2b-61da69b3a7f8" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>Agregar tabla de reporte JDBC y filtros desde/hasta.</li></ol><ol type="1" id="7908d653-11a1-4f0a-b47a-bea17f6c6599" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li>Ejecutar npm run build y npm run lint si el template incluye el script.</li></ol><p id="6bcd69be-1400-4ed0-a156-57eba05ba0af" class="" dir="auto">La validación de React mejora la experiencia; el backend y las restricciones Oracle siguen siendo la autoridad.</p><p id="bf58772f-d06d-4b91-aeeb-d3fb92cb0be0" class="" dir="auto"><strong>Evidencia:</strong> crear → editar → reservar → provocar conflicto → cancelar → volver a reservar → consultar reporte, todo desde el navegador.</p><h2 id="7e5bf5b3-d892-4b8b-8763-f22460740ab4" class="" dir="auto">13. Paso 8 — Verificación y explicación (2 h)</h2><table id="3b3e9b04-e7e9-4e88-ba74-070a7c50d117" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="91329da4-1afb-4a8a-935f-fd490fece1b3" dir="ltr"><th id="KTOP" class="simple-table-header-color simple-table-header">Caso</th><th id="wy~C" class="simple-table-header-color simple-table-header">Resultado esperado</th></tr></thead><tbody><tr id="9fe96cf5-a014-4a53-986a-24093b985be5" dir="ltr"><td id="KTOP" class="">Equipo válido</td><td id="wy~C" class="">201 y fila persistida</td></tr><tr id="43e4d0c4-9379-4c2f-8705-8e12eacf4481" dir="ltr"><td id="KTOP" class="">Código duplicado</td><td id="wy~C" class="">409 y una sola fila</td></tr><tr id="15575784-c2f4-4077-82d0-ec47b43eff8d" dir="ltr"><td id="KTOP" class="">Campos vacíos</td><td id="wy~C" class="">400 con errores</td></tr><tr id="be38ed2a-ec46-4ca2-bd56-43529b552c94" dir="ltr"><td id="KTOP" class="">ID inexistente</td><td id="wy~C" class="">404</td></tr><tr id="1a3adfbd-742b-4986-9349-ca1d2de60d22" dir="ltr"><td id="KTOP" class="">Eliminar equipo sin historial</td><td id="wy~C" class="">204</td></tr><tr id="b1c48511-2ef9-424f-86e6-6688ab74a377" dir="ltr"><td id="KTOP" class="">Eliminar equipo con reserva</td><td id="wy~C" class="">409</td></tr><tr id="a71c18f6-8940-4969-a251-539fc89d23ce" dir="ltr"><td id="KTOP" class="">Estudiante 2 h / 2 h 1 min</td><td id="wy~C" class="">Acepta / 422</td></tr><tr id="2672f0ad-c47b-418a-ae6f-cc039b5216b0" dir="ltr"><td id="KTOP" class="">Docente 4 h / 4 h 1 min</td><td id="wy~C" class="">Acepta / 422</td></tr><tr id="92acdfe9-e0aa-40d2-83a4-4c9b9d82d56e" dir="ltr"><td id="KTOP" class="">Reserva 10–12 y nueva 12–13</td><td id="wy~C" class="">Acepta</td></tr><tr id="82feb44a-299f-4b87-9268-53dab3777598" dir="ltr"><td id="KTOP" class="">Reserva 10–12 y nueva 11–12</td><td id="wy~C" class="">409</td></tr><tr id="e79118d7-800c-40eb-af25-ef7c78563470" dir="ltr"><td id="KTOP" class="">Reserva cancelada</td><td id="wy~C" class="">No bloquea</td></tr><tr id="d2ae2d3e-8ea6-4f51-93e7-14f9ad0e9b17" dir="ltr"><td id="KTOP" class="">Dos altas simultáneas iguales</td><td id="wy~C" class="">Una 201, otra 409; solo una fila activa</td></tr><tr id="1113fcec-7579-42cc-9fc0-207ea69413b0" dir="ltr"><td id="KTOP" class="">Fallo en segundo INSERT JDBC</td><td id="wy~C" class="">Rollback del primero también</td></tr><tr id="012557e3-7b8f-43b6-bd9e-4a14ba3e6120" dir="ltr"><td id="KTOP" class="">Reporte sin reservas</td><td id="wy~C" class="">Equipos con total 0</td></tr><tr id="faf3e568-db42-474b-b188-6e7addd8bde1" dir="ltr"><td id="KTOP" class="">Backend apagado</td><td id="wy~C" class="">React muestra error recuperable</td></tr><tr id="466970ac-6340-479e-bac9-66d91e077360" dir="ltr"><td id="KTOP" class="">Reinicio backend</td><td id="wy~C" class="">Persisten registros</td></tr></tbody></table><p id="9d262c99-e545-4d1e-8a2d-b23b8cfac3b6" class="" dir="auto">Pruebas unitarias: políticas y cálculo de intervalos. Integración sobre Oracle: constraints, JDBC, JPA y concurrencia. HTTP: validación, estados y DTOs. Recorrido de navegador: interfaz conectada, no mocks solamente.</p><p id="39871309-9dda-49da-a06f-8d3918020338" class="" dir="auto"><strong>Preguntas orales:</strong></p><ul id="eb69a3ec-a18e-42f4-be5e-8d0ffafb54fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué cambia si uso una referencia padre con un objeto hijo?</li></ul><ul id="5463ad1f-4f17-4bad-84a5-265239e3bd8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Por qué sobrecarga y sobreescritura son diferentes?</li></ul><ul id="7a8e8699-b5ce-4c64-921e-896fbd66a16b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué hace Spring Boot que no hace Spring MVC?</li></ul><ul id="dda82552-b112-43e0-8c3d-f83048c8bab5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué parte es JPA, cuál Hibernate y cuál JDBC?</li></ul><ul id="667c0dc8-ac1c-42ad-bf8f-aba286134bd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Dónde comienza/termina la transacción y qué pasa si falla?</li></ul><ul id="1695219e-33ab-469c-b31b-3aa74f3716a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Por qué una consulta de disponibilidad no garantiza disponibilidad al guardar?</li></ul><ul id="7c4ce27d-ea3d-417f-9736-ba37a94ade72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Cómo evitás SQL injection y fugas de conexión?</li></ul><ul id="2d45fed9-338c-4896-9482-e302983ad43e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué protege la FK y qué protege el servicio?</li></ul><ul id="363436b8-ee5a-4f4b-8cdc-8fbf84ddf230" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Por qué usar DTO y no devolver entidades?</li></ul><ul id="96f6acf9-4f1a-4105-9cb8-8f60af5d42a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Cómo depurás una llamada desde React hasta el INSERT?</li></ul><h2 id="b93f225f-97f6-4e67-ba88-4798e0fba738" class="" dir="auto">14. Ruta de práctica y simulacro</h2><p id="d5d718c9-7905-4c96-99f6-940ab3acee2a" class="" dir="auto"><strong>Ruta completa estimada:</strong> 18–24 horas de trabajo concentrado, más instalación o problemas de entorno. Priorizá Java, Oracle y JDBC; React ya es parte de tu experiencia y no debería consumir la mayor parte del tiempo.</p><p id="bd4e5245-f19f-4736-9ae1-1e84377e936c" class="" dir="auto"><strong>Si solo tenés 8 horas:</strong> 1 h entorno; 1.5 h SQL + JDBC; 1 h POO; 2 h CRUD backend; 1 h reserva y tests de límites; 1 h interfaz sencilla; 0.5 h explicación. Es una ruta reducida; el test de concurrencia y el segundo CRUD quedarían pendientes, no “completados”.</p><p id="5b59bd76-9e20-454b-929f-cab8ee4300ff" class="" dir="auto"><strong>Simulacro de 120 minutos, tiempo pedagógico propuesto, no duración oficial:</strong></p><ul id="1297e3d3-ee5e-4f47-917b-5593a0516487" class="bulleted-list" dir="auto"><li style="list-style-type:disc">0–15: leer requisitos, dibujar modelo y escribir DDL.</li></ul><ul id="f14f4430-6a2f-488f-9982-6ae33729c76e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">15–35: entidades, repositorio y configuración.</li></ul><ul id="c7436903-fa32-494c-9cef-84183f59f1f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">35–65: CRUD, DTO y errores.</li></ul><ul id="6cb19c3c-7ae3-464b-815e-303b2a942d95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">65–85: política de negocio y JDBC.</li></ul><ul id="cd9a93fe-57d6-4e97-bd07-6f0bbb4177fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">85–105: formulario/lista React.</li></ul><ul id="1e0de414-94b8-43b3-b137-479146a02fec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">105–120: probar, corregir y explicar decisiones.</li></ul><p id="97d84874-d51f-46e8-8d59-4aba1aac8927" class="" dir="auto">Hacé el primer simulacro con documentación, el segundo sin IA y con el entorno ya listo. Introducí un cambio sorpresa: permitir 3 horas a estudiantes y explicar qué tests cambian.</p><h2 id="a03298ee-f8cc-40b2-be85-87630e813f6b" class="" dir="auto">15. Entregable final y criterio de cierre</h2><ul id="034de187-c07e-4ab5-9c3a-a4805873f8e0" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Repositorio con backend/, frontend/, database/ y docs/.</span><div class="indented"></div></li></ul><ul id="34fae01c-d189-4d46-9340-da3b55b7d9df" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">README con versiones reales, requisitos y arranque desde cero.</span><div class="indented"></div></li></ul><ul id="f50b7f78-c09f-4d65-8cea-d400e91076e1" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">SQL reproducible y semillas sintéticas.</span><div class="indented"></div></li></ul><ul id="e726934f-7105-498b-92a5-6e8f600cd6f4" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Variables documentadas sin credenciales.</span><div class="indented"></div></li></ul><ul id="2f7a188c-7984-4ab4-b638-94678f300ec1" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">CRUD verificable y reservas con políticas.</span><div class="indented"></div></li></ul><ul id="307db377-6d0a-449e-9e9e-8c46f507b3fb" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Reporte JDBC y ejercicio de rollback.</span><div class="indented"></div></li></ul><ul id="4cf23699-bde4-41e9-9166-a9eee4cf993e" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Tests con resultados reales registrados.</span><div class="indented"></div></li></ul><ul id="73dd28a3-8443-46d4-8f8e-26e96f2d9a00" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Explicación de 5 minutos del recorrido de una reserva.</span><div class="indented"></div></li></ul><ul id="9f82fc94-58f8-4e44-bc39-3647654aae48" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Una reconstrucción parcial sin copiar código.</span><div class="indented"></div></li></ul><p id="3953cebc-1dff-4f8f-8d40-534013c50992" class="" dir="auto"><strong>Estado actual de esta página:</strong> guía y visualizadores creados. La aplicación, instalación de herramientas y pruebas del proyecto quedan para tu implementación; no se afirma que estén ejecutadas.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

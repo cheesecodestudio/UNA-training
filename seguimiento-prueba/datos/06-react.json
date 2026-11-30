@@ -1,0 +1,118 @@
+{
+  "slug": "06-react",
+  "name": "React",
+  "desc": "Estado, formularios y efectos",
+  "refs": "frontend/src/EquipoForm.tsx · frontend/src/ReservaList.tsx",
+  "visuales": {
+    "key": {
+      "titulo": "Identidad del formulario",
+      "columnas": [
+        "Acción",
+        "key",
+        "Borrador"
+      ],
+      "filas": [
+        [
+          "Editar A",
+          "5",
+          "Datos de A"
+        ],
+        [
+          "Escribir en A",
+          "5",
+          "Se conserva"
+        ],
+        [
+          "Seleccionar B",
+          "8",
+          "Datos iniciales de B"
+        ]
+      ]
+    },
+    "efecto": {
+      "titulo": "Lectura al montar en desarrollo",
+      "columnas": [
+        "Etapa",
+        "Solicitud"
+      ],
+      "filas": [
+        [
+          "Primer efecto",
+          "GET con señal A"
+        ],
+        [
+          "Limpieza",
+          "abort() sobre A"
+        ],
+        [
+          "Segundo efecto",
+          "GET con señal B"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "UI-E1",
+      "modo": "escrito",
+      "enunciado": "Cambia la key de EquipoForm de 5 a 8. ¿Qué sucede con el borrador local?",
+      "visual": "key",
+      "pista": "La clave identifica la instancia del formulario.",
+      "intentos": [],
+      "opciones": [
+        "React conserva siempre el texto anterior",
+        "Se crea una instancia con el nuevo estado inicial",
+        "Se envía un PUT automáticamente",
+        "Cambia la clave primaria en Oracle"
+      ],
+      "correcta": 1,
+      "explicacion": "Al cambiar la key se monta un formulario nuevo y se inicializa con el equipo seleccionado.",
+      "variante": "¿Qué sucede al escribir si la key conserva su valor?",
+      "porOpcion": [
+        "React monta otra instancia si cambia la key.",
+        "",
+        "El PUT se envía al guardar.",
+        "La key de React identifica componentes."
+      ]
+    },
+    {
+      "id": "UI-E2",
+      "modo": "escrito",
+      "enunciado": "Al recargar en desarrollo ves un GET cancelado seguido de un GET exitoso. ¿Qué mecanismo del proyecto lo explica?",
+      "visual": "efecto",
+      "pista": "Mirá StrictMode y el retorno de useEffect.",
+      "intentos": [],
+      "opciones": [
+        "El índice UNIQUE",
+        "El método PATCH",
+        "La limpieza del efecto con AbortController",
+        "Una reserva cancelada"
+      ],
+      "correcta": 2,
+      "explicacion": "StrictMode vuelve a ejecutar el efecto en desarrollo y la limpieza aborta la primera solicitud.",
+      "variante": "¿Qué observarías al paginar rápidamente durante una consulta?",
+      "porOpcion": [
+        "El índice interviene al persistir datos.",
+        "PATCH es la cancelación de la reserva.",
+        "",
+        "Abortar el GET es independiente del estado de la reserva."
+      ]
+    },
+    {
+      "id": "UI-A1",
+      "modo": "entrevista",
+      "enunciado": "Mostrá cómo conservar el borrador al escribir y reiniciarlo al cambiar de equipo. ¿Qué papel cumplen key y useState?",
+      "visual": "key",
+      "pista": "Separá datos iniciales y cambios del usuario.",
+      "intentos": []
+    },
+    {
+      "id": "UI-A2",
+      "modo": "entrevista",
+      "enunciado": "Explicá los dos GET al montar la pantalla en desarrollo y cómo distinguirías una cancelación esperada de un error real con Network.",
+      "visual": "efecto",
+      "pista": "Seguí la señal y la solicitud posterior.",
+      "intentos": []
+    }
+  ]
+}

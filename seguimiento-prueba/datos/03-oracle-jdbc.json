@@ -1,0 +1,360 @@
+{
+  "slug": "03-oracle-jdbc",
+  "name": "Oracle y JDBC",
+  "desc": "Restricciones, transacciones y reportes",
+  "refs": "db scripts/tables.sql · reporte/ReporteJdbcDao.java",
+  "visuales": {
+    "join": {
+      "titulo": "Reservas activas en el rango",
+      "columnas": [
+        "Equipo",
+        "Reserva que coincide",
+        "COUNT(r.id)"
+      ],
+      "filas": [
+        [
+          "Proyector",
+          "R-12, activa",
+          "1"
+        ],
+        [
+          "Micrófono",
+          "NULL",
+          "0"
+        ]
+      ]
+    },
+    "horas": {
+      "titulo": "Horarios del mismo equipo",
+      "columnas": [
+        "Intervalo",
+        "Inicio",
+        "Fin",
+        "Respecto a A"
+      ],
+      "filas": [
+        [
+          "A",
+          "10:00",
+          "11:00",
+          "Existente"
+        ],
+        [
+          "B",
+          "10:30",
+          "11:30",
+          "Se cruza"
+        ],
+        [
+          "C",
+          "11:00",
+          "12:00",
+          "Contigua"
+        ]
+      ]
+    },
+    "claves": {
+      "titulo": "Restricciones del equipo",
+      "columnas": [
+        "Columna",
+        "Función",
+        "Ejemplo"
+      ],
+      "filas": [
+        [
+          "equipo.id",
+          "PK",
+          "22"
+        ],
+        [
+          "equipo.codigo",
+          "UNIQUE",
+          "PROY-01"
+        ],
+        [
+          "reserva.equipo_id",
+          "FK a equipo.id",
+          "22"
+        ]
+      ]
+    },
+    "tx": {
+      "titulo": "Dos transacciones JDBC",
+      "columnas": [
+        "Transacción",
+        "Operación",
+        "Resultado"
+      ],
+      "filas": [
+        [
+          "1",
+          "Insertar A y B, COMMIT",
+          "A y B persistidos"
+        ],
+        [
+          "2",
+          "Insertar RB, provocar duplicado, ROLLBACK",
+          "RB deshecho"
+        ]
+      ]
+    },
+    "jdbc": {
+      "titulo": "Dos caminos de acceso a Oracle",
+      "columnas": [
+        "Código",
+        "Responsabilidad"
+      ],
+      "filas": [
+        [
+          "Repositorio JPA",
+          "Gestiona entidades y consultas"
+        ],
+        [
+          "PreparedStatement",
+          "Enlaza desde y hasta"
+        ],
+        [
+          "ResultSet",
+          "Aporta columnas para UsoEquipoResponse"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "BD-E1",
+      "modo": "escrito",
+      "enunciado": "Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?",
+      "visual": "join",
+      "pista": "Fijate qué columna recibe COUNT.",
+      "intentos": [],
+      "opciones": [
+        "Una fila con total 1",
+        "Ninguna fila",
+        "Una fila con total 0",
+        "Un error de integridad"
+      ],
+      "correcta": 2,
+      "explicacion": "El equipo se conserva, r.id queda NULL y COUNT(r.id) cuenta valores no nulos.",
+      "variante": "Sustituí COUNT(r.id) por COUNT(*). ¿Qué total aparecería?",
+      "porOpcion": [
+        "COUNT(*) sí contaría la fila conservada.",
+        "LEFT JOIN conserva el equipo.",
+        "",
+        "La lectura no modifica la integridad."
+      ]
+    },
+    {
+      "id": "BD-E2",
+      "modo": "escrito",
+      "enunciado": "Para el equipo 22 existe 10:00–11:00. ¿Qué intervalo futuro podría comenzar justo al terminar esa reserva?",
+      "visual": "horas",
+      "pista": "La política de cruce usa dos desigualdades estrictas.",
+      "intentos": [],
+      "opciones": [
+        "09:50–10:10",
+        "11:00–12:00",
+        "09:00–10:30",
+        "10:30–10:45"
+      ],
+      "correcta": 1,
+      "explicacion": "A las 11:00 el inicio nuevo es igual al fin existente. Los intervalos contiguos son compatibles.",
+      "variante": "Cambiá el inicio a las 10:59 y predecí el resultado.",
+      "porOpcion": [
+        "Se cruza de 10:00 a 10:10.",
+        "",
+        "Se cruza de 10:00 a 10:30.",
+        "El intervalo está dentro del existente."
+      ]
+    },
+    {
+      "id": "BD-E3",
+      "modo": "escrito",
+      "enunciado": "Con autocommit desactivado, confirmaste A; después insertaste B y ejecutaste ROLLBACK. ¿Qué queda?",
+      "visual": "tx",
+      "pista": "Ubicá la frontera del último COMMIT.",
+      "intentos": [],
+      "opciones": [
+        "Solo A",
+        "Solo B",
+        "A y B",
+        "Ninguna fila"
+      ],
+      "correcta": 0,
+      "explicacion": "ROLLBACK revierte la transacción pendiente. El COMMIT anterior hizo persistente A.",
+      "variante": "Quitá el primer COMMIT. ¿Qué quedaría tras el ROLLBACK?",
+      "porOpcion": [
+        "",
+        "B pertenecía a la transacción pendiente.",
+        "El rollback deshace B.",
+        "A ya estaba confirmado."
+      ]
+    },
+    {
+      "id": "BD-01",
+      "modo": "entrevista",
+      "enunciado": "Compará LEFT JOIN e INNER JOIN en el reporte. Predecí el resultado para un equipo sin reservas y otro con dos, y explicá COUNT(r.id).",
+      "visual": "join",
+      "pista": "Partí de EQUIPO, que está a la izquierda.",
+      "intentos": [
+        {
+          "id": "BD-01-h1",
+          "tipo": "antecedente",
+          "fecha": "2026-11-30",
+          "ayuda": null,
+          "respuesta": "Si hiciera un inner join aparecerían reservas sin equipo, porque puede darse el caso de que un equipo haya sido reservado. La reserva queda como historial y yo podría eliminar ese equipo. Y cuando elimine ese equipo va a aparecer como que hay un equipo nulo con X cantidad de reservas. Entonces por eso se hace un left join para que sea las reservas que tenga cada uno de los equipos",
+          "comentario": "Identificaste que el reporte parte de equipos. INNER JOIN exige una coincidencia y la FK impide borrar un equipo referenciado."
+        }
+      ]
+    },
+    {
+      "id": "BD-02",
+      "modo": "entrevista",
+      "enunciado": "Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.",
+      "visual": "join",
+      "pista": "Después de un LEFT JOIN, la parte derecha puede quedar en NULL.",
+      "intentos": []
+    },
+    {
+      "id": "BD-03",
+      "modo": "entrevista",
+      "enunciado": "¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.",
+      "visual": "claves",
+      "pista": "Separá el nombre de la regla del mensaje de Oracle.",
+      "intentos": [
+        {
+          "id": "BD-03-h1",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "Oracle no lo permite, y la restricción especifica es ORA-00001 Que por ser unique no deja crear un dato con el mismo valor en otra fila.",
+          "comentario": "Reconociste el duplicado. ORA-00001 identifica el error y UQ_EQUIPO_CODIGO identifica la restricción."
+        },
+        {
+          "id": "BD-03-h2",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "Si, tambien aplica al update",
+          "comentario": "También se valida al modificar la fila."
+        },
+        {
+          "id": "BD-03-h3",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "UQ es restriccion y ORA es error",
+          "comentario": "Precisaste la distinción después de la devolución."
+        }
+      ]
+    },
+    {
+      "id": "BD-04",
+      "modo": "entrevista",
+      "enunciado": "Con autocommit desactivado, ¿qué pasa con el primer INSERT si el segundo falla? Mostrá el efecto de COMMIT y ROLLBACK.",
+      "visual": "tx",
+      "pista": "Diferenciá la sentencia que falla de la transacción pendiente.",
+      "intentos": [
+        {
+          "id": "BD-04-h1",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "No, porque se ejecutaron separados, entonces, el primero se inserta bien y el segundo no se inserta por la restriccion.",
+          "comentario": "El primer cambio puede seguir pendiente hasta COMMIT o ROLLBACK."
+        },
+        {
+          "id": "BD-04-h2",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "Si el autocommit no está habilitado se puede perder ese insert",
+          "comentario": "Un rollback antes del commit revierte el primer cambio pendiente."
+        }
+      ]
+    },
+    {
+      "id": "BD-05",
+      "modo": "entrevista",
+      "enunciado": "Compará PK, UNIQUE y FK de EQUIPO con un ejemplo. ¿Qué ocurre al intentar modificar una clave referenciada?",
+      "visual": "claves",
+      "pista": "Seguí la referencia desde RESERVA hacia EQUIPO.",
+      "intentos": [
+        {
+          "id": "BD-05-h1",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "ID funciona como primary key, es decir, la que se va a usar para relacionarse con otras tablas, en cambio codigo es un dato que vamos a usar y no queremos que se duplique ni relacionarlo porque puede cambiar, en cambio ID por más actualizaciones que se le haga a la fila va a seguir teniendo el mismo valor.",
+          "comentario": "Identificaste la clave estable y el código de negocio. Una PK puede cambiar si las restricciones lo permiten."
+        },
+        {
+          "id": "BD-05-h2",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "La restriccion de la fk dice que tiene que ser un valor existente en la otra tabla para poder relacionarlos y si no existe dicho id no puede crear la relacion.",
+          "comentario": "La FK exige que el equipo referenciado exista."
+        },
+        {
+          "id": "BD-05-h3",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "No, se puede modificar. Pero me surge una duda. Que pasa con las relaciones a ese primary key?",
+          "comentario": "Con la FK inmediata del proyecto, una referencia existente impide dejar una fila hija huérfana."
+        }
+      ]
+    },
+    {
+      "id": "BD-06",
+      "modo": "entrevista",
+      "enunciado": "Dado un UNIQUE hipotético sobre (equipo_id, inicio), explicá por qué permite algunos solapamientos y qué haría ReservaService con ellos.",
+      "visual": "horas",
+      "pista": "Probá con dos inicios distintos y un tramo en común.",
+      "intentos": [
+        {
+          "id": "BD-06-h1",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "Segun la tabla choca con A porque tienen el mismo equipo y la misma hora de inicio y unique dice que esos dos valores no se pueden repetir.",
+          "comentario": "La combinación completa determina el duplicado en ese supuesto."
+        },
+        {
+          "id": "BD-06-h2",
+          "tipo": "antecedente",
+          "fecha": null,
+          "ayuda": null,
+          "respuesta": "Este unique no garantiza que hayan reservas cruzadas porque valida que no sean IGUALES, por ejemplo; en el caso de que exista una reserva del equipo 1 de 10 a 12, y alguien intenta reservar el equipo 1 de 11 a 13 ahí existe solapamiento y la restriccion de unique no aplica porque la hora de inicio es distinta",
+          "comentario": "El ejemplo distingue duplicidad de solapamiento. El script tables.sql contiene un índice ordinario sobre el horario."
+        },
+        {
+          "id": "BD-06-h3",
+          "tipo": "antecedente",
+          "fecha": "2026-11-30",
+          "ayuda": null,
+          "respuesta": "Bueno, bueno, esto pasa porque la validación dice que las horas de inicio tienen que ser distintas. Y en efecto, son distintas. Una es a las 10 y la otra a las 10 y media. Entonces, aunque esté en medio del intervalo, es esa validación hace que se pueda crear directamente desde la base de datos, ¿verdad? O que no se valide ese choque.",
+          "comentario": "Un UNIQUE hipotético permitiría inicios distintos. En el servicio, la consulta compara el inicio y el fin."
+        }
+      ]
+    },
+    {
+      "id": "BD-07",
+      "modo": "entrevista",
+      "enunciado": "Elegí entre JDBC y Spring Data JPA para dos operaciones de CampusReserva. Explicá qué escribiste vos y cómo se arma el DTO del reporte.",
+      "visual": "jdbc",
+      "pista": "Ubicá los parámetros y el recorrido por las filas.",
+      "intentos": [
+        {
+          "id": "BD-07-h1",
+          "tipo": "antecedente",
+          "fecha": "2026-11-30",
+          "ayuda": null,
+          "respuesta": "Y en la dos lo que sucede aquí es que en Spring Data JPA lo que él utiliza es una estructura ya existente de Spring Boot para consultas repetitivas o consultas muy comunes, como lo puede ser crear una reserva, obtener todas las reservas. Esto lo puede hacer con esta data. Pero ¿cuándo debemos de usar JDBC? Bueno, cuando son consultas complejas, como la de reportes, porque es algo donde le estamos dando un intervalo y que traiga ciertos datos, no toda la tabla, sino ciertos datos. Entonces esa es la diferencia",
+          "comentario": "JPA también admite consultas complejas. JDBC te da control explícito del SQL, los parámetros y el mapeo."
+        }
+      ]
+    }
+  ]
+}

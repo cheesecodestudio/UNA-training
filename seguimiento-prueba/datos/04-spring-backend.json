@@ -1,0 +1,139 @@
+{
+  "slug": "04-spring-backend",
+  "name": "Spring y API",
+  "desc": "Transacciones, DTO y respuestas HTTP",
+  "refs": "reserva/ReservaService.java · error/ApiExceptionHandler.java",
+  "visuales": {
+    "api": {
+      "titulo": "Qué observa el cliente",
+      "columnas": [
+        "Petición",
+        "Resultado"
+      ],
+      "filas": [
+        [
+          "Crear con un ID inexistente",
+          "404"
+        ],
+        [
+          "Crear una reserva solapada",
+          "409"
+        ],
+        [
+          "Cancelar correctamente",
+          "204 sin cuerpo"
+        ]
+      ]
+    },
+    "lock": {
+      "titulo": "Dos solicitudes para un equipo",
+      "columnas": [
+        "Momento",
+        "Petición A",
+        "Petición B"
+      ],
+      "filas": [
+        [
+          "1",
+          "Bloquea el equipo",
+          "Espera"
+        ],
+        [
+          "2",
+          "Comprueba y guarda",
+          "Espera"
+        ],
+        [
+          "3",
+          "Confirma",
+          "Obtiene bloqueo y comprueba"
+        ]
+      ]
+    },
+    "dto": {
+      "titulo": "Datos al responder",
+      "columnas": [
+        "Paso",
+        "Datos disponibles"
+      ],
+      "filas": [
+        [
+          "Transacción",
+          "Entidad y asociaciones"
+        ],
+        [
+          "Mapeo",
+          "IDs y fechas"
+        ],
+        [
+          "JSON",
+          "Campos del DTO"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "API-E1",
+      "modo": "escrito",
+      "enunciado": "Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?",
+      "visual": "lock",
+      "pista": "Fijate cuándo se adquiere el bloqueo respecto a la consulta.",
+      "intentos": [],
+      "opciones": [
+        "Paginar las reservas",
+        "Usar un DTO de respuesta",
+        "Bloquear la fila del equipo dentro de la transacción",
+        "Desactivar las claves foráneas"
+      ],
+      "correcta": 2,
+      "explicacion": "El bloqueo de escritura sobre el equipo serializa la comprobación y el guardado para ese equipo.",
+      "variante": "¿Qué podrían observar dos transacciones que comprueban disponibilidad sin coordinarse?",
+      "porOpcion": [
+        "La paginación afecta los listados.",
+        "El DTO define los datos de respuesta.",
+        "",
+        "La FK comprueba otra regla."
+      ]
+    },
+    {
+      "id": "API-E2",
+      "modo": "escrito",
+      "enunciado": "¿Cómo debe tratar React una cancelación de reserva que devuelve 204?",
+      "visual": "api",
+      "pista": "El controlador declara NO_CONTENT.",
+      "intentos": [],
+      "opciones": [
+        "Leer un DTO desde response.json()",
+        "Mostrar conflicto",
+        "Reintentar con POST",
+        "Considerar el éxito y recargar el listado"
+      ],
+      "correcta": 3,
+      "explicacion": "El 204 confirma la cancelación con cuerpo vacío.",
+      "variante": "¿Cómo distinguirías una respuesta 204 de un error de red?",
+      "porOpcion": [
+        "El cuerpo vacío no contiene JSON.",
+        "204 confirma el éxito.",
+        "La API ya efectuó la cancelación.",
+        ""
+      ]
+    },
+    {
+      "id": "API-A1",
+      "modo": "entrevista",
+      "enunciado": "Dos docentes intentan reservar el mismo equipo a la vez. Seguí el flujo de @Transactional, bloqueo y chequeo de solapamiento. ¿Qué respuesta recibiría el segundo si el primero confirma?",
+      "visual": "lock",
+      "pista": "Seguí la fila del equipo desde la lectura hasta el commit.",
+      "intentos": []
+    },
+    {
+      "id": "API-A2",
+      "modo": "entrevista",
+      "enunciado": "Explicá por qué serializar la entidad Reserva podía producir un error de proxy y cómo un DTO permitió listar reservas paginadas. Mostrá qué datos incluirías.",
+      "visual": "dto",
+      "pista": "Ubicá cuándo se leen usuario.id y equipo.id respecto a la transacción.",
+      "intentos": []
+    }
+  ]
+}

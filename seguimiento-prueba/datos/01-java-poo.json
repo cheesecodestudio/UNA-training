@@ -1,0 +1,109 @@
+{
+  "slug": "01-java-poo",
+  "name": "Java y POO",
+  "desc": "Herencia, polimorfismo, sobrecarga",
+  "refs": "domain/politica/PoliticaReserva.java · equipo/Equipo.java",
+  "visuales": {
+    "limites": {
+      "titulo": "Una reserva de tres horas",
+      "columnas": [
+        "Política",
+        "Máximo",
+        "Resultado"
+      ],
+      "filas": [
+        [
+          "Estudiante",
+          "2 h",
+          "Rechazada"
+        ],
+        [
+          "Docente",
+          "4 h",
+          "Aceptada"
+        ]
+      ]
+    },
+    "firmas": {
+      "titulo": "Qué decide Java",
+      "columnas": [
+        "Ejemplo",
+        "Cuándo se decide"
+      ],
+      "filas": [
+        [
+          "new Equipo(22L) o new Equipo(nombre, codigo, activo)",
+          "Compilación, por los argumentos"
+        ],
+        [
+          "politica.maxDuracionReserva()",
+          "Ejecución, por la clase del objeto"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "POO-E1",
+      "modo": "escrito",
+      "enunciado": "Un docente activo pide tres horas futuras con un equipo libre. ¿Qué decide la política de duración?",
+      "visual": "limites",
+      "pista": "Compará la duración con el máximo de la política concreta.",
+      "intentos": [],
+      "opciones": [
+        "Rechaza al superar dos horas",
+        "Acepta porque el máximo docente es cuatro horas",
+        "Acepta solo si dura exactamente cuatro horas",
+        "Rechaza porque Duration mide días"
+      ],
+      "correcta": 1,
+      "explicacion": "PoliticaDocente devuelve cuatro horas y la validación rechaza duraciones superiores al máximo.",
+      "variante": "Probá con dos horas exactas para un estudiante.",
+      "porOpcion": [
+        "El tope de dos horas es el del estudiante.",
+        "",
+        "Cuatro horas es un máximo.",
+        "Duration mide tiempo transcurrido."
+      ]
+    },
+    {
+      "id": "POO-E2",
+      "modo": "escrito",
+      "enunciado": "¿Qué ejemplo de CampusReserva muestra sobrecarga?",
+      "visual": "firmas",
+      "pista": "Buscá una elección que Java pueda resolver usando la lista de argumentos.",
+      "intentos": [],
+      "opciones": [
+        "PoliticaDocente redefine maxDuracionReserva()",
+        "EquipoService llama a save()",
+        "Equipo declara constructores con parámetros distintos",
+        "PoliticaReserva es abstracta"
+      ],
+      "correcta": 2,
+      "explicacion": "Los constructores de Equipo aceptan distintas listas de argumentos. La redefinición de un método heredado es sobrescritura.",
+      "variante": "Si agregás validarReserva(inicio, minutos), ¿qué concepto aplicás?",
+      "porOpcion": [
+        "Redefinir un método heredado es sobrescritura.",
+        "La llamada por sí sola no demuestra sobrecarga.",
+        "",
+        "La abstracción permite definir el contrato."
+      ]
+    },
+    {
+      "id": "POO-A1",
+      "modo": "entrevista",
+      "enunciado": "Seguí una reserva de tres horas desde la variable PoliticaReserva hasta la política de estudiante o docente. ¿Qué se hereda, qué método se sobrescribe y cómo comprobarías el resultado?",
+      "visual": "limites",
+      "pista": "Leé validarReserva y buscá la llamada que depende del objeto concreto.",
+      "intentos": []
+    },
+    {
+      "id": "POO-A2",
+      "modo": "entrevista",
+      "enunciado": "Compará los constructores de Equipo con las versiones de maxDuracionReserva(). Proponé además una sobrecarga de método con dos firmas y explicá cuándo elige Java cada implementación.",
+      "visual": "firmas",
+      "pista": "Separá selección por argumentos de selección por clase concreta.",
+      "intentos": []
+    }
+  ]
+}

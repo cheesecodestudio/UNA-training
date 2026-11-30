@@ -1,0 +1,85 @@
+{
+  "slug": "02-entorno-java",
+  "name": "Entorno Java",
+  "desc": "VS Code, JDK y Maven Wrapper",
+  "refs": "backend/pom.xml · backend/mvnw.cmd",
+  "visuales": {
+    "jdk": {
+      "titulo": "Las tres configuraciones del JDK",
+      "columnas": [
+        "Lugar",
+        "Qué controla"
+      ],
+      "filas": [
+        [
+          "pom.xml",
+          "Nivel Java del proyecto"
+        ],
+        [
+          "Java Projects de VS Code",
+          "Runtime del proyecto en el IDE"
+        ],
+        [
+          "JAVA_HOME de PowerShell",
+          "JDK que usa el wrapper en esa terminal"
+        ]
+      ]
+    }
+  },
+  "preguntas": [
+    {
+      "id": "IDE-E1",
+      "modo": "escrito",
+      "enunciado": "VS Code muestra Java 21 pero mvnw.cmd informa que JAVA_HOME es inválido. ¿Qué revisarías primero?",
+      "visual": "jdk",
+      "pista": "Pensá en el proceso que lanzó Maven.",
+      "intentos": [],
+      "opciones": [
+        "El puerto 1521",
+        "El dialecto SQL",
+        "El plugin de React",
+        "El JAVA_HOME de esa terminal y su bin/java.exe"
+      ],
+      "correcta": 3,
+      "explicacion": "El wrapper se ejecuta en el entorno de esa terminal y necesita una raíz de JDK válida.",
+      "variante": "JAVA_HOME termina en bin. ¿Qué ruta esperarías en esa variable?",
+      "porOpcion": [
+        "1521 corresponde al listener de Oracle.",
+        "El dialecto se emplea al consultar la base.",
+        "React se ejecuta con Node.",
+        ""
+      ]
+    },
+    {
+      "id": "IDE-E2",
+      "modo": "escrito",
+      "enunciado": "¿Qué comando confirma qué JDK está usando el Maven Wrapper en Windows?",
+      "visual": "jdk",
+      "pista": "La salida debería incluir Maven home y Java version.",
+      "intentos": [],
+      "opciones": [
+        ".\\mvnw.cmd -version",
+        "node --version",
+        "git status",
+        "docker ps"
+      ],
+      "correcta": 0,
+      "explicacion": "El wrapper informa tanto la versión de Maven como la versión y el directorio de Java.",
+      "variante": "¿Qué revisarías si java -version muestra 26 y el wrapper muestra 21?",
+      "porOpcion": [
+        "",
+        "Node informa su propia versión.",
+        "Git muestra cambios de archivos.",
+        "Docker enumera contenedores."
+      ]
+    },
+    {
+      "id": "IDE-A1",
+      "modo": "entrevista",
+      "enunciado": "Si VS Code muestra 21 y Maven falla por JAVA_HOME, ¿qué valores inspeccionarías, qué corregirías y con qué salida verificarías la solución?",
+      "visual": "jdk",
+      "pista": "Diferenciá configuración del IDE y entorno de PowerShell.",
+      "intentos": []
+    }
+  ]
+}
