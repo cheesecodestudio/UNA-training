@@ -6,7 +6,7 @@ Responsabilidades de las capas
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · 8/10 · 1/3 preguntas calificadas
+**entrevista** · 7,5/10 · 2/3 preguntas calificadas
 
 ## MVC-E1 · ¿Dónde colocarías una regla de disponibilidad que debe aplicarse a toda creación de reservas?
 
@@ -66,6 +66,16 @@ En el chat original recibiste 8/10. El desglose adapta esa nota a la rúbrica de
 
 ## MVC-A3 · ComponenteB recibe datos por constructor. En crear, construye un Equipo con los datos de entrada, convierte activo con entrada.activo() ? 1 : 0, llama a datos.save(equipo) y devuelve un EquipoResponse. ¿Qué tipo de componente reconocés? Justificá tu identificación siguiendo un alta con activo = false hasta la respuesta.
 
-entrevista · Pendiente
+entrevista · Explicado sin ayuda
 
+
+### Intento 1 · 2026-12-01T13:41:06.578Z
+
+entrevista · Sin pista · 7/10
+
+> Bueno, esto yo veo que es un service que es de la capa de negocio, que es la que hace las transacciones para obtener los datos. Entonces es una capa intermedia la cual la llama el controller. El controller es accesado por un request. Luego este controller llama a este método de crear del service, el cual pues recibe un body o ese crear equipo request. Es el body que se envía del controller para crear el objeto que se necesita para en este caso crear un equipo. Entonces al momento de hacer un .save, ya habiendo creado la entidad de equipo que se manda por parámetro a ese save, lo que él hace es ir, pues pasa por la capa de acceso de datos que sería el equipo repository, donde está ese método guardado, digamos ese método que tiene el JPA. Y después cuando obtiene la respuesta se toman los datos del equipo para pasárselos al controller. Y así pues hacer lo que se necesite con ese dato, agregarlo a la lista, mostrarlo de alguna forma, ¿verdad? Básicamente eso es
+
+Exactitud 3/4 · Razonamiento 3/3 · Aplicación 1/3
+
+Identificaste EquipoService y seguiste correctamente el flujo: el controlador convierte el cuerpo HTTP en CrearEquipoRequest, el servicio construye la entidad y el repositorio recibe esa entidad en save. Faltó aplicar el ejemplo de activo = false y nombrar el DTO de salida. Para el proyector, save recibe un Equipo con activo = 0. El controlador recibe un EquipoResponse con el ID generado y activo = false. En este método, el servicio coordina el alta y el mapeo. La llamada a save ejecuta la operación de persistencia y EquipoService.crear carece de una anotación @Transactional propia.
 
