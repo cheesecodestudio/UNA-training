@@ -6,7 +6,7 @@ Responsabilidades de las capas
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · 7/10 · 3/3 preguntas calificadas
+**entrevista** · 6/10 · 3/3 preguntas calificadas
 
 ## MVC-E1 · ¿Dónde colocarías una regla de disponibilidad que debe aplicarse a toda creación de reservas?
 
@@ -53,6 +53,29 @@ Reconociste la validación del cuerpo, las políticas de duración, la consulta 
 | Repositorio | Consulta y persiste |
 
 Para practicar: Un docente activo solicita de 11:00 a 12:00 el mismo proyector que tiene una reserva activa de 10:00 a 11:00. Ambos horarios son futuros y el resto de los datos es válido. ¿Qué recorrido sigue ahora la petición hasta la respuesta? Aplicá las dos comparaciones y explicá qué pasa con save y qué recibe el cliente.
+
+### Intento 2 · 2026-12-01T13:55:10.778Z
+
+entrevista · Con pista · 3/10
+
+> Ok, entonces bueno, con, con este caso en específico, lo que pasaría es que sí, la base de datos dejaría que, que esto se pueda crear. Pero para eso hay políticas y una capa de negocios en la que se hacen estas validaciones. Entonces en el caso del proyector, dejaría reservar al estudiante que lo está haciendo de 10 a 11. Y la del docente le devolvería un mensaje diciéndole que ya está utilizado, que no se pudo hacer la reservación como tal porque va a chocar con esa validación de choque de horarios
+
+Consigna de la variante: Un docente activo solicita de 11:00 a 12:00 el mismo proyector que tiene una reserva activa de 10:00 a 11:00. Ambos horarios son futuros y el resto de los datos es válido. ¿Qué recorrido sigue ahora la petición hasta la respuesta? Aplicá las dos comparaciones y explicá qué pasa con save y qué recibe el cliente.
+
+Exactitud 1/4 · Razonamiento 1/3 · Aplicación 1/3
+
+Ubicaste la validación en la capa de negocio. La consulta exige ambas desigualdades estrictas para el mismo equipo y una reserva activa. 10:00 < 12:00 es verdadero y 11:00 > 11:00 es falso. Por eso la reserva de 10:00 a 11:00 no bloquea la solicitud de 11:00 a 12:00. Si los demás datos son válidos y no hay otro cruce, ReservaService llega a save y el controlador devuelve HTTP 200 con ReservaResponse. Se registra ayuda por el refuerzo con las comparaciones mostrado antes del intento.
+
+**Recorrido de una reserva**
+
+| Capa | Trabajo |
+| --- | --- |
+| React | Captura la selección y muestra el resultado |
+| Controlador | Recibe el DTO y delega |
+| Servicio | Aplica las reglas |
+| Repositorio | Consulta y persiste |
+
+Para practicar: Un proyector tiene una única reserva activa de 14:00 a 15:00. Llega una solicitud futura de 13:00 a 14:01 y los demás datos son válidos. ¿Qué respuesta recibe el cliente? Justificá con las dos comparaciones del repositorio y explicá si se ejecuta save.
 
 ## MVC-A2 · Una interfaz extiende JpaRepository<Equipo, Long> y declara findByCodigo y existsByCodigo. Identificá el componente, explicá sus genéricos y la consulta derivada, y justificá dónde pondrías las reglas de reservas.
 
