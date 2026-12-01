@@ -28,7 +28,9 @@ Sumá los componentes con mínimo de 1. Justificá la nota con un acierto concre
 
 ## Refuerzo visual y nueva comprobación
 
-Si la nota del intento o la vigente de la modalidad en el tema es **menor o igual a 6**, mostrá ayuda visual en ese mismo intercambio. Elegí el visual de la pregunta en el JSON, o construí una tabla o diagrama adaptado al error concreto. Para JOIN, mostrá filas antes y después; para horarios, alineá inicio y fin; para POO, seguí el objeto concreto al método; para React, seguí los estados sucesivos. Señalá el dato que decide el resultado. Formulá una variante y esperá la nueva respuesta antes de calificarla. Leer la explicación conserva la nota anterior hasta otro intento.
+Si la nota del intento o la vigente de la modalidad en el tema es **menor o igual a 6**, usá el plugin [Visualize](plugin://visualize@openai-curated-remote) para mostrar el refuerzo en esa misma devolución, antes de plantear la nueva variante. Tomá el visual del JSON como punto de partida y adaptalo al error concreto. Si el plugin no está disponible, indicá esa limitación y mostrá el refuerzo en ese mismo turno con una tabla o un diagrama.
+
+Para JOIN, mostrá las filas antes y después. Para horarios, alineá inicio y fin en una línea de tiempo. Para POO, seguí el objeto concreto hasta el método. Para React, seguí los estados sucesivos. Señalá el dato que decide el resultado. Formulá una variante y esperá la nueva respuesta antes de calificarla. Leer la explicación conserva la nota anterior hasta otro intento.
 
 ## Registro durante la tutoría
 
