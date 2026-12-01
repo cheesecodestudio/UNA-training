@@ -74,6 +74,27 @@ Acertaste con ON: ambos equipos se conservan y COUNT(r.id) da 0. Al mover el est
 
 Para practicar: Un equipo C tiene una reserva activa y otra cancelada. Un equipo D tiene solo una cancelada. Las tres reservas están dentro del rango. ¿Qué filas y conteos devuelve el reporte con el filtro en ON y con el filtro en WHERE? Justificá qué le pasa a D.
 
+### Intento 2 · 2026-12-01T16:09:09.462Z
+
+entrevista · Con pista · 4/10
+
+> Bueno, en este caso sí quedaría igual porque hay al menos una reserva, ya sea activa o cancelada. Y entonces el equipo C mostraría el equipo C en ON mostraría una reserva activa, que tiene una reserva. Y el equipo D aparecería pero con cero
+
+Consigna de la variante: Un equipo C tiene una reserva activa y otra cancelada. Un equipo D tiene solo una cancelada. Las tres reservas están dentro del rango. ¿Qué filas y conteos devuelve el reporte con el filtro en ON y con el filtro en WHERE? Justificá qué le pasa a D.
+
+Exactitud 2/4 · Razonamiento 0/3 · Aplicación 2/3
+
+Acertaste con ON: C aparece con 1 y D con 0. Con WHERE, C conserva su fila activa y sigue con 1. La única fila de D tiene estado CANCELADA y WHERE la elimina antes de agrupar, por lo que D desaparece. Se registró ayuda por el refuerzo visual previo.
+
+**Reservas activas en el rango**
+
+| Equipo | Reserva que coincide | COUNT(r.id) |
+| --- | --- | --- |
+| Proyector | R-12, activa | 1 |
+| Micrófono | NULL | 0 |
+
+Para practicar: En un reporte con el filtro ACTIVA en WHERE, el equipo E solo tiene una reserva cancelada. Justo antes de GROUP BY, ¿cuántas filas quedan para E y cómo se ve eso en el resultado del reporte?
+
 ## BD-03 · ¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.
 
 entrevista · Antecedente
