@@ -6,7 +6,7 @@ Responsabilidades de las capas
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · 7,5/10 · 2/3 preguntas calificadas
+**entrevista** · 7/10 · 3/3 preguntas calificadas
 
 ## MVC-E1 · ¿Dónde colocarías una regla de disponibilidad que debe aplicarse a toda creación de reservas?
 
@@ -28,8 +28,31 @@ escrito · Pendiente
 
 ## MVC-A1 · Recorré POST /api/reservas desde el formulario hasta Oracle y de vuelta. Indicá quién valida, quién guarda y dónde se arma la respuesta HTTP de un conflicto.
 
-entrevista · Pendiente
+entrevista · En práctica
 
+
+### Intento 1 · 2026-12-01T13:50:23.528Z
+
+entrevista · Sin pista · 6/10
+
+> Bueno, cuando la persona entra a Pi Reservas para hacer una reservación. Bueno, este tiene que entrar con la información válida, ¿verdad? Hay un validador que revisa que ciertos campos estén completos para poder proseguir con la reserva. Una vez esa validación del body se hace, llama al servicio. Y también llama a un crear. Ese crear lo que hace es tomar del request las horas, la inicio y la de fin. Y ahí hace ciertas validaciones. Hace una validación de que la fecha de inicio sea mayor a la del final, para que no estén intercambiadas. Luego de eso, si eso es válido, se hace una búsqueda del usuario para ver si el usuario existe y obtener pues la información del mismo. Luego se hace una validación para ver si el usuario está activo. Si estuviera inactivo, también se le notifica con un error. Le digo con un error 409 de que pues el usuario está inactivo. Y luego se aplican las políticas o las reglas que se tienen con respecto a las fechas. Entonces se crea un objeto de políticas dependiendo de si el tipo del usuario es un estudiante o un docente. Y luego pasa la validación para ver si estas fechas llegan a chocar con algún, llegan a chocar con alguna reserva activa. Entonces, bueno, luego de validar que todo eso esté bien. Ah, no, perdón. En la política lo que se hace es validar que se cumpla el rango de horas. Es decir, que se cumpla, que si es docente puede reservar por cuatro horas y que si es estudiante solo puede reservar por dos horas. Es decir que ese rango con el que yo quiero reservar sea de dos horas. Luego se busca el equipo para revisar también que el equipo esté activo. Y luego se hace una validación de igual del, que bueno para saber que las fechas que se están poniendo son futuras. Es decir, que no son horas de ayer o que estoy haciendo una reservación para ayer, sino que es hoy, después de la fecha de hoy y la hora o después, o sea en el futuro. Después de esto sí se hace la validación de si está ocupado o no. Esto se hace con un JDBCO que se creó, vamos a ver, no, lo que se hizo fue en el reservas repository se creó una interfaz o un método en el cual hace esta validación. Y bueno se le pasa la información. Y también se hace un query muy sencillo, ¿verdad? Bueno, se hace este método con palabras claves para que el repository entienda y haga la consulta correctamente utilizando el entity, las columnas, el nombre que tiene cada columna en el entity. De ahí una vez ya validado que si está activo y que las fechas no chocan, entonces se lleva al guardado, ¿verdad? Se guarda esta reserva con un save. Y de igual forma se retorna un modelo de Reservation Response al controller para que sepa que si se guardó o no se guardó o qué pasó con este request
+
+Consigna de la variante: En CampusReserva, un docente envía POST /api/reservas para reservar un proyector de 10:30 a 11:30. El mismo equipo ya tiene una reserva activa de 10:00 a 11:00. ¿Qué recorrido sigue esa petición desde el formulario hasta la respuesta que recibe el cliente? Ubicá quién comprueba el cruce de horarios, qué pasa con el guardado y dónde se decide el estado HTTP.
+
+Exactitud 3/4 · Razonamiento 2/3 · Aplicación 1/3
+
+Reconociste la validación del cuerpo, las políticas de duración, la consulta derivada y el flujo de éxito. El fin debe ser posterior al inicio. Dos y cuatro horas son duraciones máximas. Spring Data usa propiedades Java de la entidad. Para el caso planteado, 10:00 es anterior a 11:30 y 11:00 es posterior a 10:30. Hay solapamiento. ReservaService lanza ReservaEnConflictoException antes de llegar a save y ApiExceptionHandler responde con HTTP 409 y CONFLICTO_RESERVA. ReservaResponse corresponde al camino exitoso.
+
+**Recorrido de una reserva**
+
+| Capa | Trabajo |
+| --- | --- |
+| React | Captura la selección y muestra el resultado |
+| Controlador | Recibe el DTO y delega |
+| Servicio | Aplica las reglas |
+| Repositorio | Consulta y persiste |
+
+Para practicar: Un docente activo solicita de 11:00 a 12:00 el mismo proyector que tiene una reserva activa de 10:00 a 11:00. Ambos horarios son futuros y el resto de los datos es válido. ¿Qué recorrido sigue ahora la petición hasta la respuesta? Aplicá las dos comparaciones y explicá qué pasa con save y qué recibe el cliente.
 
 ## MVC-A2 · Una interfaz extiende JpaRepository<Equipo, Long> y declara findByCodigo y existsByCodigo. Identificá el componente, explicá sus genéricos y la consulta derivada, y justificá dónde pondrías las reglas de reservas.
 
