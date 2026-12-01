@@ -245,6 +245,21 @@
           "comentario": "Acertaste con ON: C aparece con 1 y D con 0. Con WHERE, C conserva su fila activa y sigue con 1. La única fila de D tiene estado CANCELADA y WHERE la elimina antes de agrupar, por lo que D desaparece. Se registró ayuda por el refuerzo visual previo.",
           "fechaEvaluacion": "2026-12-01T16:09:09.472Z",
           "variante": "En un reporte con el filtro ACTIVA en WHERE, el equipo E solo tiene una reserva cancelada. Justo antes de GROUP BY, ¿cuántas filas quedan para E y cómo se ve eso en el resultado del reporte?"
+        },
+        {
+          "id": "bd-02-26efd1bf-68d4-4aed-91ed-f536e2f52eec",
+          "tipo": "entrevista",
+          "fecha": "2026-12-01T16:17:15.282Z",
+          "ayuda": true,
+          "respuesta": "Ya, ya, ya comprendí. Entonces es con el on él aunque den nulo o no tenga reservas igual muestra el group by porque o esa fila porque en el on tiene el equipo y va a tener cero reservas. Pero ya está en el left join con el on. En cambio con el where cuando sí se encuentra el valor, se encuentra el equipo con una reserva cancelada. Va bien hasta ahí. Pero en el momento en que se topa con el where para que sea activo, ya no va a tener ninguna. Entonces al momento de agrupar, él ve que no tiene nada. Entonces no va a mostrar el esa fila porque ese equipo no tiene nada, entonces no hay nada que lo retenga a mostrarse. Si pudieras darme los SQL para comprobar que así es",
+          "consigna": "En un reporte con el filtro ACTIVA en WHERE, el equipo E solo tiene una reserva cancelada. Justo antes de GROUP BY, ¿cuántas filas quedan para E y cómo se ve eso en el resultado del reporte?",
+          "evaluacion": {
+            "exactitud": 4,
+            "razonamiento": 3,
+            "aplicacion": 3
+          },
+          "comentario": "Predijiste el resultado y explicaste el momento decisivo: WHERE elimina la única fila de E antes de GROUP BY. Con ON, el LEFT JOIN conserva la fila del equipo y el lado de la reserva queda en NULL, de modo que COUNT(r.id) devuelve 0. Se registró el refuerzo previo como ayuda.",
+          "fechaEvaluacion": "2026-12-01T16:17:15.296Z"
         }
       ]
     },

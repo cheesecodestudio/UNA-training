@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 4/10 · 1/7 preguntas calificadas
+**entrevista** · 10/10 · 1/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -94,6 +94,18 @@ Acertaste con ON: C aparece con 1 y D con 0. Con WHERE, C conserva su fila activ
 | Micrófono | NULL | 0 |
 
 Para practicar: En un reporte con el filtro ACTIVA en WHERE, el equipo E solo tiene una reserva cancelada. Justo antes de GROUP BY, ¿cuántas filas quedan para E y cómo se ve eso en el resultado del reporte?
+
+### Intento 3 · 2026-12-01T16:17:15.282Z
+
+entrevista · Con pista · 10/10
+
+> Ya, ya, ya comprendí. Entonces es con el on él aunque den nulo o no tenga reservas igual muestra el group by porque o esa fila porque en el on tiene el equipo y va a tener cero reservas. Pero ya está en el left join con el on. En cambio con el where cuando sí se encuentra el valor, se encuentra el equipo con una reserva cancelada. Va bien hasta ahí. Pero en el momento en que se topa con el where para que sea activo, ya no va a tener ninguna. Entonces al momento de agrupar, él ve que no tiene nada. Entonces no va a mostrar el esa fila porque ese equipo no tiene nada, entonces no hay nada que lo retenga a mostrarse. Si pudieras darme los SQL para comprobar que así es
+
+Consigna de la variante: En un reporte con el filtro ACTIVA en WHERE, el equipo E solo tiene una reserva cancelada. Justo antes de GROUP BY, ¿cuántas filas quedan para E y cómo se ve eso en el resultado del reporte?
+
+Exactitud 4/4 · Razonamiento 3/3 · Aplicación 3/3
+
+Predijiste el resultado y explicaste el momento decisivo: WHERE elimina la única fila de E antes de GROUP BY. Con ON, el LEFT JOIN conserva la fila del equipo y el lado de la reserva queda en NULL, de modo que COUNT(r.id) devuelve 0. Se registró el refuerzo previo como ayuda.
 
 ## BD-03 · ¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.
 
