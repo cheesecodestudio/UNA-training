@@ -79,7 +79,19 @@
       "enunciado": "Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?",
       "visual": "lock",
       "pista": "Fijate cuándo se adquiere el bloqueo respecto a la consulta.",
-      "intentos": [],
+      "intentos": [
+        {
+          "id": "api-e1-c56fbaf8-880a-4b4d-844d-e670d72265c0",
+          "tipo": "escrito",
+          "fecha": "2026-12-01T15:39:23.118Z",
+          "ayuda": false,
+          "ronda": 1,
+          "opcion": 2,
+          "respuesta": "Bloquear la fila del equipo dentro de la transacción",
+          "acierto": true,
+          "comentario": "Correcta: Bloquear la fila del equipo dentro de la transacción. El bloqueo de escritura sobre el equipo serializa la comprobación y el guardado para ese equipo."
+        }
+      ],
       "opciones": [
         "Paginar las reservas",
         "Usar un DTO de respuesta",

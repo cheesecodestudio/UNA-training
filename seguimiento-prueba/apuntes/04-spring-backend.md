@@ -4,20 +4,30 @@ Transacciones, DTO y respuestas HTTP
 
 **Código del proyecto** · reserva/ReservaService.java · error/ApiExceptionHandler.java
 
-**escrito** · 10/10 · 1/2 preguntas calificadas
+**escrito** · 10/10 · 2/2 preguntas calificadas
 
 **entrevista** · 8/10 · 2/2 preguntas calificadas
 
-Ronda 1 · 1/1 aciertos · 10/10
+Ronda 1 · 2/2 aciertos · 10/10
 
 ## API-E1 · Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?
 
-escrito · Pendiente
+escrito · Acierto sin pista
 
 - A. Paginar las reservas
 - B. Usar un DTO de respuesta
 - C. Bloquear la fila del equipo dentro de la transacción
 - D. Desactivar las claves foráneas
+
+### Intento 1 · 2026-12-01T15:39:23.118Z
+
+escrito · Sin pista · 10/10
+
+> Bloquear la fila del equipo dentro de la transacción
+
+Ronda 1 · Acierto · Correcta: Bloquear la fila del equipo dentro de la transacción
+
+Correcta: Bloquear la fila del equipo dentro de la transacción. El bloqueo de escritura sobre el equipo serializa la comprobación y el guardado para ese equipo.
 
 ## API-E2 · ¿Cómo debe tratar React una cancelación de reserva que devuelve 204?
 
