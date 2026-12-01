@@ -149,7 +149,23 @@
       "enunciado": "Explicá por qué serializar la entidad Reserva podía producir un error de proxy y cómo un DTO permitió listar reservas paginadas. Mostrá qué datos incluirías.",
       "visual": "dto",
       "pista": "Ubicá cuándo se leen usuario.id y equipo.id respecto a la transacción.",
-      "intentos": []
+      "intentos": [
+        {
+          "id": "api-a2-c8e5aa4d-f2a3-4a50-8ce4-509e9d9e9a55",
+          "tipo": "entrevista",
+          "fecha": "2026-12-01T15:36:37.404Z",
+          "ayuda": true,
+          "respuesta": "Entonces, como se obtiene una reserva y el usuario queda en lazy, queda pendiente. Entonces, en el momento que el usuario pregunte por el correo y la sesión esté abierta, entonces ahí es cuando le llega ese dato. Hasta ahí es cuando él el correo. Antes no es necesario. y para poder guardarlo, lo que agregaría al reservation response sería un campo de correo donde pueda guardar ese valor en el record.",
+          "consigna": "El listado necesita el correo del usuario, que todavía no está en el DTO. La asociación Usuario es LAZY. ¿En qué momento leerías el correo y qué guardarías en ReservaResponse para que el JSON pueda generarse después de cerrar la sesión?",
+          "evaluacion": {
+            "exactitud": 4,
+            "razonamiento": 2,
+            "aplicacion": 3
+          },
+          "comentario": "Ubicaste la lectura del correo con la sesión abierta y copiaste el valor a un campo del record. En el listado, ReservaService debe hacer la lectura durante el mapeo de la página, dentro de la transacción. El generador de JSON usa el String ya copiado y no accede a la asociación Usuario. Se registró con ayuda por la explicación y el ejemplo visual previos.",
+          "fechaEvaluacion": "2026-12-01T15:36:37.426Z"
+        }
+      ]
     }
   ]
 }

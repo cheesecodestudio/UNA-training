@@ -6,7 +6,7 @@ Transacciones, DTO y respuestas HTTP
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · 7/10 · 1/2 preguntas calificadas
+**entrevista** · 8/10 · 2/2 preguntas calificadas
 
 ## API-E1 · Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?
 
@@ -45,6 +45,18 @@ Identificaste findParaReservaById y la espera de la segunda transacción. El blo
 
 ## API-A2 · Explicá por qué serializar la entidad Reserva podía producir un error de proxy y cómo un DTO permitió listar reservas paginadas. Mostrá qué datos incluirías.
 
-entrevista · Pendiente
+entrevista · En práctica
 
+
+### Intento 1 · 2026-12-01T15:36:37.404Z
+
+entrevista · Con pista · 9/10
+
+> Entonces, como se obtiene una reserva y el usuario queda en lazy, queda pendiente. Entonces, en el momento que el usuario pregunte por el correo y la sesión esté abierta, entonces ahí es cuando le llega ese dato. Hasta ahí es cuando él el correo. Antes no es necesario. y para poder guardarlo, lo que agregaría al reservation response sería un campo de correo donde pueda guardar ese valor en el record.
+
+Consigna de la variante: El listado necesita el correo del usuario, que todavía no está en el DTO. La asociación Usuario es LAZY. ¿En qué momento leerías el correo y qué guardarías en ReservaResponse para que el JSON pueda generarse después de cerrar la sesión?
+
+Exactitud 4/4 · Razonamiento 2/3 · Aplicación 3/3
+
+Ubicaste la lectura del correo con la sesión abierta y copiaste el valor a un campo del record. En el listado, ReservaService debe hacer la lectura durante el mapeo de la página, dentro de la transacción. El generador de JSON usa el String ya copiado y no accede a la asociación Usuario. Se registró con ayuda por la explicación y el ejemplo visual previos.
 
