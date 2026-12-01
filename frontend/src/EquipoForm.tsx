@@ -1,176 +1,79 @@
 import { useState, type FormEvent } from "react";
 import type { Equipo } from "./App";
+import { mensajeError } from "./api";
 
-type EquipoForm = {
-  codigo: string;
-  nombre: string;
-  activo: boolean;
-};
-
-function EquipoForm({
-  onCreado,
-  equipoEditar,
-  setEquipoEditar,
+export default function EquipoForm({
+  equipo,
+  onGuardado,
+  onDescartar,
 }: {
-  onCreado: () => void;
-  equipoEditar: Equipo;
-  setEquipoEditar: React.Dispatch<React.SetStateAction<Equipo>>;
+  equipo: Equipo | null;
+  onGuardado: (equipo: Equipo) => void;
+  onDescartar: () => void;
 }) {
-  const [equipo, setEquipo] = useState<EquipoForm>({
-    codigo: equipoEditar.codigo,
-    nombre: equipoEditar.nombre,
-    activo: equipoEditar.activo,
-  });
-  const editando = equipoEditar.id > 0;
+  const [codigo, setCodigo] = useState(equipo?.codigo ?? "");
+  const [nombre, setNombre] = useState(equipo?.nombre ?? "");
+  const [activo, setActivo] = useState(equipo?.activo ?? true);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const editando = equipo !== null;
+  const cambios = codigo !== (equipo?.codigo ?? "") ||
+    nombre !== (equipo?.nombre ?? "") || activo !== (equipo?.activo ?? true);
 
-  const createHandler = async (event: FormEvent<HTMLFormElement>) => {
+  async function guardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const controller = new AbortController();
     if (guardando) return;
-
     setGuardando(true);
     setError(null);
-
     try {
-      const response = await fetch("/api/equipos", {
-        method: "POST",
+      const response = await fetch(editando ? `/api/equipos/${equipo.id}` : "/api/equipos", {
+        method: editando ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...equipo,
-          nombre: equipo.nombre.trim(),
-          codigo: equipo.codigo.trim(),
-        }),
+        body: JSON.stringify({ codigo: codigo.trim(), nombre: nombre.trim(), activo }),
       });
-
-      if (!response.ok) {
-        const problema = await response.json().catch(() => null);
-        throw new Error(
-          problema?.detail ||
-            problema?.mensaje ||
-            `No se pudo crear el equipo (${response.status}).`,
-        );
-      }
-
-      setEquipo({
-        nombre: "",
-        codigo: "",
-        activo: true,
-      });
-      onCreado();
+      if (!response.ok) throw new Error(await mensajeError(response, editando ? "No se pudo actualizar el equipo" : "No se pudo crear el equipo"));
+      onGuardado(await response.json());
     } catch (err) {
-      if (controller.signal.aborted) return;
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Ocurrió un error al crear el equipo.",
-      );
+      setError(err instanceof Error ? err.message : "Ocurrió un error al guardar el equipo.");
     } finally {
       setGuardando(false);
     }
-  };
+  }
 
-  const editHandler = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const controller = new AbortController();
-    if (guardando) return;
-
-    setGuardando(true);
-    setError(null);
-
-    try {
-      const response = await fetch(`/api/equipos/${equipoEditar.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          activo: equipo.activo,
-          nombre: equipo.nombre.trim(),
-          codigo: equipo.codigo.trim(),
-        }),
-      });
-
-      if (!response.ok) {
-        const problema = await response.json().catch(() => null);
-        throw new Error(
-          problema?.detail ||
-            problema?.mensaje ||
-            `No se pudo actualizar el equipo (${response.status}).`,
-        );
-      }
-
-      setEquipo({
-        nombre: "",
-        codigo: "",
-        activo: true,
-      });
-      setEquipoEditar({
-        id: 0,
-        nombre: "",
-        codigo: "",
-        activo: true,
-      });
-      onCreado();
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Ocurrió un error al crear el equipo.",
-      );
-    } finally {
-      setGuardando(false);
-    }
-  };
+  function descartar() {
+    if (cambios && !window.confirm("¿Descartar los cambios sin guardar?")) return;
+    onDescartar();
+  }
 
   return (
-    <>
-      {error && <p role="alert">{error}</p>}
-      <form
-        onSubmit={(event) => {
-          if (editando) editHandler(event);
-          else createHandler(event);
-        }}
-      >
+    <section className="form-panel">
+      <h2>{editando ? `Editar ${equipo.codigo}` : "Nuevo equipo"}</h2>
+      <form className="form-grid" onSubmit={guardar}>
+        {error && <p role="alert" className="form-error">{error}</p>}
         <div>
-          <label htmlFor="nombre">Nombre</label>
-          <input
-            name="nombre"
-            type="text"
-            value={equipo.nombre}
-            onChange={(event) =>
-              setEquipo((prev) => ({ ...prev, nombre: event.target.value }))
-            }
-          />
+          <label htmlFor="equipo-codigo">Código</label>
+          <input id="equipo-codigo" name="codigo" autoFocus required disabled={guardando} pattern=".*\S.*" maxLength={30}
+            value={codigo} onChange={(event) => setCodigo(event.target.value)} />
         </div>
         <div>
-          <label htmlFor="codigo">Codigo</label>
-          <input
-            name="codigo"
-            type="text"
-            value={equipo.codigo}
-            onChange={(event) =>
-              setEquipo((prev) => ({ ...prev, codigo: event.target.value }))
-            }
-          />
+          <label htmlFor="equipo-nombre">Nombre</label>
+          <input id="equipo-nombre" name="nombre" autoComplete="off" required disabled={guardando} pattern=".*\S.*" maxLength={120}
+            value={nombre} onChange={(event) => setNombre(event.target.value)} />
         </div>
         <div>
-          <label htmlFor="activo">Activo</label>
-          <input
-            type="checkbox"
-            name="activo"
-            checked={equipo.activo}
-            onChange={(event) =>
-              setEquipo((prev) => ({ ...prev, activo: event.target.checked }))
-            }
-          />
+          <label htmlFor="equipo-activo">Activo</label>
+          <input id="equipo-activo" name="activo" type="checkbox" disabled={guardando} checked={activo}
+            onChange={(event) => setActivo(event.target.checked)} />
         </div>
-        <button type="submit" disabled={guardando}>
-          {guardando ? "Guardando…" : editando ? "Guardar cambios" : "Crear"}
-        </button>
+        <div className="form-actions">
+          <button className="primary" type="submit" disabled={guardando}>
+            {guardando ? "Guardando…" : editando ? "Guardar cambios" : "Crear equipo"}
+          </button>
+          <button className="secondary" type="button" disabled={guardando} onClick={descartar}>
+            {cambios ? "Descartar cambios" : "Cerrar"}
+          </button>
+        </div>
       </form>
-    </>
+    </section>
   );
 }
-
-export default EquipoForm;

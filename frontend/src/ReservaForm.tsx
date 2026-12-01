@@ -1,139 +1,115 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { mensajeError } from "./api";
 
-type EquipoMin = {
-  id: number;
-  nombre: string;
-};
+type Opcion = { id: number; nombre: string };
 
-type UsuarioMin = {
-  id: number;
-  nombre: string;
-};
-
-type ReservaForm = {
-  usuarioId: number;
-  equipoId: number;
+type Borrador = {
+  usuarioId: string;
+  equipoId: string;
   inicioDate: string;
   inicioTime: string;
   finDate: string;
   finTime: string;
 };
 
-const ReservaForm = ({ onCreado }: { onCreado: () => void }) => {
+const borradorVacio: Borrador = {
+  usuarioId: "",
+  equipoId: "",
+  inicioDate: "",
+  inicioTime: "",
+  finDate: "",
+  finTime: "",
+};
+
+type Props = {
+  visible: boolean;
+  usuarios: Opcion[] | null;
+  equipos: Opcion[] | null;
+  formatearFechaHora: (fecha: string) => string;
+  onCerrar: () => void;
+  onCreado: (id: number | null, mensaje: string) => void;
+};
+
+export default function ReservaForm({
+  visible,
+  usuarios,
+  equipos,
+  formatearFechaHora,
+  onCerrar,
+  onCreado,
+}: Props) {
+  const [reserva, setReserva] = useState<Borrador>(borradorVacio);
+  const [revisando, setRevisando] = useState(false);
   const [guardando, setGuardando] = useState(false);
-  const [equipos, setEquipos] = useState<Array<EquipoMin>>();
-  const [usuarios, setUsuarios] = useState<Array<UsuarioMin>>();
   const [error, setError] = useState<string | null>(null);
-  const [reserva, setReserva] = useState<ReservaForm>({
-    usuarioId: 0,
-    equipoId: 0,
-    inicioDate: "",
-    inicioTime: "",
-    finDate: "",
-    finTime: "",
-  });
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const resumen = useRef<HTMLHeadingElement>(null);
+  const finTime = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const controller = new AbortController();
+    if (visible) titulo.current?.focus();
+  }, [visible]);
 
-    const cargarEquipos = async () => {
-      try {
-        const responseEquipos = await fetch(`/api/equipos/select`, {
-          signal: controller.signal,
-        });
+  useEffect(() => {
+    if (revisando && visible) resumen.current?.focus();
+  }, [revisando, visible]);
 
-        if (!responseEquipos.ok) {
-          throw new Error(
-            `${responseEquipos.status}: ${responseEquipos.json()}`,
-          );
-        }
+  const cambiar = (campo: keyof Borrador, valor: string) => {
+    setReserva((anterior) => ({ ...anterior, [campo]: valor }));
+    setRevisando(false);
+    setError(null);
+  };
 
-        const equipos = await responseEquipos.json();
-        setEquipos(equipos);
-      } catch (err) {
-        if (controller.signal.aborted) return;
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Ocurrió un error al cargar los equipos.",
-        );
-      }
-    };
+  const inicio = `${reserva.inicioDate}T${reserva.inicioTime}`;
+  const fin = `${reserva.finDate}T${reserva.finTime}`;
+  const nombreUsuario =
+    usuarios?.find((usuario) => String(usuario.id) === reserva.usuarioId)?.nombre ||
+    `Usuario #${reserva.usuarioId}`;
+  const nombreEquipo =
+    equipos?.find((equipo) => String(equipo.id) === reserva.equipoId)?.nombre ||
+    `Equipo #${reserva.equipoId}`;
 
-    const cargarUsuarios = async () => {
-      try {
-        const responseUsuarios = await fetch(`/api/usuarios/select`, {
-          signal: controller.signal,
-        });
-
-        if (!responseUsuarios.ok) {
-          throw new Error(
-            `${responseUsuarios.status}: ${responseUsuarios.json()}`,
-          );
-        }
-
-        const usuarios = await responseUsuarios.json();
-        setUsuarios(usuarios);
-      } catch (err) {
-        if (controller.signal.aborted) return;
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Ocurrió un error al cargar los usuarios.",
-        );
-      }
-    };
-
-    cargarEquipos();
-    cargarUsuarios();
-    return () => controller.abort();
-  }, []);
-
-  const createHandler = async (event: React.FormEvent<HTMLFormElement>) => {
+  const revisar = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const controller = new AbortController();
-    if (guardando) return;
+    if (fin <= inicio) {
+      setError("La fecha y hora de finalización deben ser posteriores al inicio.");
+      finTime.current?.focus();
+      return;
+    }
+    setError(null);
+    setRevisando(true);
+  };
 
+  const confirmar = async () => {
+    if (guardando) return;
     setGuardando(true);
     setError(null);
-
     try {
-      const response = await fetch("/api/reservas", {
+      const respuesta = await fetch("/api/reservas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          usuarioId: reserva.usuarioId,
-          equipoId: reserva.equipoId,
-          inicio: `${reserva.inicioDate}T${reserva.inicioTime}`,
-          fin: `${reserva.finDate}T${reserva.finTime}`,
+          usuarioId: Number(reserva.usuarioId),
+          equipoId: Number(reserva.equipoId),
+          inicio,
+          fin,
         }),
       });
-
-      if (!response.ok) {
-        const problema = await response.json().catch(() => null);
-        throw new Error(
-          problema?.detail ||
-            problema?.mensaje ||
-            `No se pudo crear el equipo (${response.status}).`,
-        );
+      if (!respuesta.ok) {
+        throw new Error(await mensajeError(respuesta, "No se pudo crear la reserva"));
       }
-
-      setReserva({
-        usuarioId: 0,
-        equipoId: 0,
-        inicioDate: "",
-        inicioTime: "",
-        finDate: "",
-        finTime: "",
-      });
-      onCreado();
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Ocurrió un error al crear la reserva.",
+      const creada = await respuesta.json().catch(() => null);
+      const identificador = creada?.id != null ? ` #${creada.id}` : "";
+      onCreado(
+        typeof creada?.id === "number" ? creada.id : null,
+        `Reserva${identificador} creada: ${nombreUsuario}, ${nombreEquipo}, ` +
+          `${formatearFechaHora(inicio)} – ${formatearFechaHora(fin)}.`,
       );
+      setReserva(borradorVacio);
+      setRevisando(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No se pudo crear la reserva. Intentá de nuevo.");
     } finally {
       setGuardando(false);
     }
@@ -141,109 +117,85 @@ const ReservaForm = ({ onCreado }: { onCreado: () => void }) => {
 
   return (
     <>
-      {error && <p role="alert">{error}</p>}
-      <form onSubmit={(event) => createHandler(event)}>
-        <div>
-          <label htmlFor="usuario">Usuario</label>
-          <select
-            name="usuario"
-            id="usuario"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                usuarioId: Number(event.target.value),
-              }))
-            }
-          >
-            <option value="">
-              Seleccione usuario
-            </option>
-            {usuarios &&
-              usuarios.map((usuario) => (
+      <h2 ref={titulo} tabIndex={-1}>Nueva reserva</h2>
+      <p>Todos los campos son obligatorios.</p>
+      {(!usuarios || !equipos) && (
+        <p>Para crear una reserva, cargá los catálogos de usuarios y equipos.</p>
+      )}
+      {error && <p id="reserva-error" className="notice" role="alert">{error}</p>}
+      <form onSubmit={revisar}>
+        <fieldset className="form-grid" disabled={guardando || !usuarios || !equipos}>
+          <div>
+            <label htmlFor="reserva-usuario">Usuario *</label>
+            <select id="reserva-usuario" required value={reserva.usuarioId}
+              onChange={(event) => cambiar("usuarioId", event.target.value)}>
+              <option value="">Seleccioná un usuario</option>
+              {usuarios?.map((usuario) => (
                 <option key={usuario.id} value={usuario.id}>
-                  {usuario.nombre}
+                  {usuario.nombre || `Usuario #${usuario.id}`}
                 </option>
               ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="equipo">Equipo</label>
-          <select
-            name="equipo"
-            id="equipo"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                equipoId: Number(event.target.value),
-              }))
-            }
-          >
-            <option value="">
-              Seleccione equipo
-            </option>
-            {equipos &&
-              equipos.map((equipo) => (
+            </select>
+          </div>
+          <div>
+            <label htmlFor="reserva-equipo">Equipo *</label>
+            <select id="reserva-equipo" required value={reserva.equipoId}
+              onChange={(event) => cambiar("equipoId", event.target.value)}>
+              <option value="">Seleccioná un equipo</option>
+              {equipos?.map((equipo) => (
                 <option key={equipo.id} value={equipo.id}>
-                  {equipo.nombre}
+                  {equipo.nombre || `Equipo #${equipo.id}`}
                 </option>
               ))}
-          </select>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="reserva-inicio-fecha">Fecha de inicio *</label>
+            <input id="reserva-inicio-fecha" type="date" required value={reserva.inicioDate}
+              onChange={(event) => cambiar("inicioDate", event.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="reserva-inicio-hora">Hora de inicio *</label>
+            <input id="reserva-inicio-hora" type="time" required value={reserva.inicioTime}
+              onChange={(event) => cambiar("inicioTime", event.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="reserva-fin-fecha">Fecha de finalización *</label>
+            <input id="reserva-fin-fecha" type="date" required value={reserva.finDate}
+              onChange={(event) => cambiar("finDate", event.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="reserva-fin-hora">Hora de finalización *</label>
+            <input ref={finTime} id="reserva-fin-hora" type="time" required value={reserva.finTime}
+              aria-invalid={error?.includes("posteriores") || undefined}
+              aria-describedby={error?.includes("posteriores") ? "reserva-error" : undefined}
+              onChange={(event) => cambiar("finTime", event.target.value)} />
+          </div>
+        </fieldset>
+        {revisando && (
+          <section aria-labelledby="reserva-resumen">
+            <h3 id="reserva-resumen" ref={resumen} tabIndex={-1}>Revisá la reserva</h3>
+            <p>Usuario: {nombreUsuario}</p>
+            <p>Equipo: {nombreEquipo}</p>
+            <p>Inicio: {formatearFechaHora(inicio)}</p>
+            <p>Finalización: {formatearFechaHora(fin)}</p>
+          </section>
+        )}
+        <div className="form-actions">
+          {revisando ? (
+            <button className="primary" type="button" disabled={guardando} onClick={confirmar}>
+              {guardando ? "Guardando reserva..." : "Confirmar reserva"}
+            </button>
+          ) : (
+            <button className="primary" type="submit" disabled={guardando || !usuarios || !equipos}>
+              Revisar reserva
+            </button>
+          )}
+          <button className="secondary" type="button" disabled={guardando} onClick={onCerrar}>
+            Cerrar formulario
+          </button>
         </div>
-        <div>
-          <label htmlFor="inicio">Fecha de inicio</label>
-          <input
-            type="date"
-            name="inicio"
-            id="inicioDate"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                inicioDate: event.target.value,
-              }))
-            }
-          />
-          <input
-            type="time"
-            name="inicio"
-            id="inicioTime"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                inicioTime: event.target.value,
-              }))
-            }
-          />
-        </div>
-
-        <div>
-          <label htmlFor="fin">Fecha de finalizacion</label>
-          <input
-            type="date"
-            name="fin"
-            id="finDate"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                finDate: event.target.value,
-              }))
-            }
-          />
-          <input
-            type="time"
-            name="fin"
-            id="finTime"
-            onChange={(event) =>
-              setReserva((prev) => ({
-                ...prev,
-                finTime: event.target.value,
-              }))
-            }
-          />
-        </div>
-        <button type="submit">Reservar</button>
       </form>
     </>
   );
-};
-
-export default ReservaForm;
+}

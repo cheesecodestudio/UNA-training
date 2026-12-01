@@ -1,141 +1,86 @@
 import React, { useState } from "react";
+import { mensajeError } from "./api";
 
-type Reporte = {
-  desdeDate: string;
-  desdeTime: string;
-  hastaDate: string;
-  hastaTime: string;
-};
+type Rango = { desdeDate: string; desdeTime: string; hastaDate: string; hastaTime: string };
+type UsoEquipo = { idEquipo: number; nombreEquipo: string; totalReservas: number };
 
-type UsoEquipo = {
-  idEquipo: number;
-  nombreEquipo: string;
-  totalReservas: number;
-};
-
+const inicial: Rango = { desdeDate: "", desdeTime: "", hastaDate: "", hastaTime: "" };
 const ReporteUsoEquipo = () => {
-  const [reporte, setReporte] = useState<Reporte>({
-    desdeDate: "",
-    desdeTime: "",
-    hastaDate: "",
-    hastaTime: "",
-  });
-  const [usoEquipos, setUsoEquipos] = useState<UsoEquipo[] | null>(null);
-  const [cargando, setCargando] = useState(false);
+  const [rango, setRango] = useState<Rango>(inicial);
+  const [resultados, setResultados] = useState<UsoEquipo[] | null>(null);
+  const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const usoEquipoHandler = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const controller = new AbortController();
-    if (cargando) return;
-    setCargando(true);
+  const cambiarRango = (campo: keyof Rango, valor: string) => {
+    setRango((anterior) => ({ ...anterior, [campo]: valor }));
+    setResultados(null);
     setError(null);
+  };
+
+  const consultar = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (ocupado) return;
+    const desde = `${rango.desdeDate}T${rango.desdeTime}`;
+    const hasta = `${rango.hastaDate}T${rango.hastaTime}`;
+    if (hasta <= desde) {
+      setError("La fecha y hora de fin deben ser posteriores al inicio.");
+      return;
+    }
+    setOcupado(true);
+    setError(null);
+    setResultados(null);
     try {
-      const desde = `${reporte.desdeDate}T${reporte.desdeTime}`;
-      const hasta = `${reporte.hastaDate}T${reporte.hastaTime}`;
       const params = new URLSearchParams({ desde, hasta });
-      const response = await fetch(`/api/reportes/uso-equipos?${params}`, {
-        signal: controller.signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`${response.status}: ${response.json()}`);
-      }
-
-      const usoEquipos = await response.json();
-      setUsoEquipos(usoEquipos);
+      const response = await fetch(`/api/reportes/uso-equipos?${params}`);
+      if (!response.ok) throw new Error(await mensajeError(response, "No se pudo consultar el reporte"));
+      setResultados(await response.json());
     } catch (err) {
-      if (controller.signal.aborted) return;
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Ocurrió un error al cargar los equipos usados.",
-      );
+      setError(err instanceof Error ? err.message : "Ocurrió un error al consultar el reporte.");
     } finally {
-      setCargando(false);
+      setOcupado(false);
     }
   };
 
   return (
     <>
-      <h1>Reportes</h1>
-      <h2>Reservas por Equipo</h2>
-      {error && <p role="alert">{error}</p>}
-      <form onSubmit={(event) => usoEquipoHandler(event)}>
-        <div>
-          <label htmlFor="desde">Desde</label>
-          <input
-            type="date"
-            name="desdeDate"
-            id="desdeDate"
-            onChange={(event) =>
-              setReporte((prev) => ({
-                ...prev,
-                desdeDate: event.target.value,
-              }))
-            }
-          />
-          <input
-            type="time"
-            name="desdeTime"
-            id="desdeTime"
-            onChange={(event) =>
-              setReporte((prev) => ({
-                ...prev,
-                desdeTime: event.target.value,
-              }))
-            }
-          />
+      <header className="section-head">
+        <h1>Reportes</h1>
+        <p>Reporte de reservas por equipo</p>
+      </header>
+      <form className="form-panel" onSubmit={consultar}>
+        <fieldset disabled={ocupado}>
+          <div className="form-grid">
+            <div>
+              <label htmlFor="desdeDate">Desde — fecha</label>
+              <input id="desdeDate" name="desdeDate" type="date" required value={rango.desdeDate} onChange={(e) => cambiarRango("desdeDate", e.target.value)} />
+              <label htmlFor="desdeTime">Desde — hora</label>
+              <input id="desdeTime" name="desdeTime" type="time" required value={rango.desdeTime} onChange={(e) => cambiarRango("desdeTime", e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="hastaDate">Hasta — fecha</label>
+              <input id="hastaDate" name="hastaDate" type="date" required value={rango.hastaDate} onChange={(e) => cambiarRango("hastaDate", e.target.value)} />
+              <label htmlFor="hastaTime">Hasta — hora</label>
+              <input id="hastaTime" name="hastaTime" type="time" required value={rango.hastaTime} onChange={(e) => cambiarRango("hastaTime", e.target.value)} />
+            </div>
+          </div>
+        </fieldset>
+        <div className="form-actions">
+          <button className="primary" type="submit" disabled={ocupado}>{ocupado ? "Consultando…" : "Consultar"}</button>
         </div>
-
-        <div>
-          <label htmlFor="hastaDate">Hasta</label>
-          <input
-            type="date"
-            name="hastaDate"
-            id="hastaDate"
-            onChange={(event) =>
-              setReporte((prev) => ({
-                ...prev,
-                hastaDate: event.target.value,
-              }))
-            }
-          />
-          <input
-            type="time"
-            name="hastaTime"
-            id="hastaTime"
-            onChange={(event) =>
-              setReporte((prev) => ({
-                ...prev,
-                hastaTime: event.target.value,
-              }))
-            }
-          />
-        </div>
-        <button type="submit">Consultar</button>
       </form>
-      <h3>Resultado</h3>
-      {!error && usoEquipos === null && <p>Cargando equipos...</p>}
-      {usoEquipos?.length === 0 && <p>No hay registrados.</p>}
-      {usoEquipos && (
-        <table>
-          <thead>
-            <tr>
-              <th>Nombre Equipo</th>
-              <th>Total Reservas</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usoEquipos.map((equipo) => (
-              <tr key={equipo.idEquipo}>
-                <td>{equipo.nombreEquipo}</td>
-                <td>{equipo.totalReservas}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <section aria-labelledby="resultado-titulo">
+        <h2 id="resultado-titulo">Resultado</h2>
+        {error && <p className="notice" role="alert">{error}</p>}
+        {ocupado && <p className="notice" role="status">Consulta pendiente…</p>}
+        {!ocupado && !error && resultados === null && <p className="notice">Elegí un período para ver las reservas por equipo</p>}
+        {!ocupado && resultados?.length === 0 && <p className="notice">No hay reservas para el intervalo consultado.</p>}
+        {!ocupado && resultados && resultados.length > 0 && (
+          <table aria-label="Reservas por equipo">
+            <thead><tr><th scope="col">Equipo</th><th scope="col">Total de reservas</th></tr></thead>
+            <tbody>{resultados.map((equipo) => <tr key={equipo.idEquipo}><th scope="row">{equipo.nombreEquipo}</th><td>{equipo.totalReservas}</td></tr>)}</tbody>
+          </table>
+        )}
+      </section>
     </>
   );
 };
