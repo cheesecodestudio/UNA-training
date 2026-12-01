@@ -102,7 +102,19 @@
       "enunciado": "¿Cómo debe tratar React una cancelación de reserva que devuelve 204?",
       "visual": "api",
       "pista": "El controlador declara NO_CONTENT.",
-      "intentos": [],
+      "intentos": [
+        {
+          "id": "api-e2-e835fbd9-5752-4b9e-a048-0d08c46cd54c",
+          "tipo": "escrito",
+          "fecha": "2026-12-01T15:38:17.971Z",
+          "ayuda": false,
+          "ronda": 1,
+          "opcion": 3,
+          "respuesta": "Considerar el éxito y recargar el listado",
+          "acierto": true,
+          "comentario": "Correcta: Considerar el éxito y recargar el listado. El 204 confirma la cancelación con cuerpo vacío."
+        }
+      ],
       "opciones": [
         "Leer un DTO desde response.json()",
         "Mostrar conflicto",

@@ -4,9 +4,11 @@ Transacciones, DTO y respuestas HTTP
 
 **Código del proyecto** · reserva/ReservaService.java · error/ApiExceptionHandler.java
 
-**escrito** · —/10 · 0/2 preguntas calificadas
+**escrito** · 10/10 · 1/2 preguntas calificadas
 
 **entrevista** · 8/10 · 2/2 preguntas calificadas
+
+Ronda 1 · 1/1 aciertos · 10/10
 
 ## API-E1 · Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?
 
@@ -19,12 +21,22 @@ escrito · Pendiente
 
 ## API-E2 · ¿Cómo debe tratar React una cancelación de reserva que devuelve 204?
 
-escrito · Pendiente
+escrito · Acierto sin pista
 
 - A. Leer un DTO desde response.json()
 - B. Mostrar conflicto
 - C. Reintentar con POST
 - D. Considerar el éxito y recargar el listado
+
+### Intento 1 · 2026-12-01T15:38:17.971Z
+
+escrito · Sin pista · 10/10
+
+> Considerar el éxito y recargar el listado
+
+Ronda 1 · Acierto · Correcta: Considerar el éxito y recargar el listado
+
+Correcta: Considerar el éxito y recargar el listado. El 204 confirma la cancelación con cuerpo vacío.
 
 ## API-A1 · Dos docentes intentan reservar el mismo equipo a la vez. Seguí el flujo de @Transactional, bloqueo y chequeo de solapamiento. ¿Qué respuesta recibiría el segundo si el primero confirma?
 
