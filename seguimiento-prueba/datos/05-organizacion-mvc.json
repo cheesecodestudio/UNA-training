@@ -115,6 +115,21 @@
           "comentario": "Ubicaste la validación en la capa de negocio. La consulta exige ambas desigualdades estrictas para el mismo equipo y una reserva activa. 10:00 < 12:00 es verdadero y 11:00 > 11:00 es falso. Por eso la reserva de 10:00 a 11:00 no bloquea la solicitud de 11:00 a 12:00. Si los demás datos son válidos y no hay otro cruce, ReservaService llega a save y el controlador devuelve HTTP 200 con ReservaResponse. Se registra ayuda por el refuerzo con las comparaciones mostrado antes del intento.",
           "fechaEvaluacion": "2026-12-01T13:55:10.789Z",
           "variante": "Un proyector tiene una única reserva activa de 14:00 a 15:00. Llega una solicitud futura de 13:00 a 14:01 y los demás datos son válidos. ¿Qué respuesta recibe el cliente? Justificá con las dos comparaciones del repositorio y explicá si se ejecuta save."
+        },
+        {
+          "id": "mvc-a1-521972d6-275f-45bb-961c-33e9071608fd",
+          "tipo": "entrevista",
+          "fecha": "2026-12-01T14:00:02.571Z",
+          "ayuda": true,
+          "respuesta": "Bueno, en este caso, bueno la primera solicitud que ya está reservada, ya está guardada, todo bien. Y la siguiente solicitud daría error por un minuto de diferencia. Entonces, ¿qué es lo que pasaría? Bueno, al entrar al service se hace la validación de si está ocupado en el crear del service hay una validación que dice que si existe el equipo, el ID, si el estado y que el inicio sea mayor. Bueno, tiene una validación para este caso. Entonces no llegaría al save porque va a estar ocupado y le retornaría al usuario un error, ¿verdad? Al momento de pasar por esta validación. Y esta validación pues está antes del save, entonces no se va a guardar. Entonces por ejemplo, como el caso anterior, el caso anterior si se logra hacer porque bueno, justamente, ¿verdad? Termina a las 11 y la otra empieza a las 11. Entonces esta sí cumple porque es exacto, ¿verdad? O sea, si es, no dice si es mayor o igual a la hora final, sino que nada más tiene que ser mayor a la hora final. Entonces sí pasa en el caso anterior. En este caso que estás planteando, no. Y pues le llegaría un mensaje al usuario de esto, de que no se pudo hacer la reserva",
+          "consigna": "Un proyector tiene una única reserva activa de 14:00 a 15:00. Llega una solicitud futura de 13:00 a 14:01 y los demás datos son válidos. ¿Qué respuesta recibe el cliente? Justificá con las dos comparaciones del repositorio y explicá si se ejecuta save.",
+          "evaluacion": {
+            "exactitud": 3,
+            "razonamiento": 2,
+            "aplicacion": 2
+          },
+          "comentario": "Predijiste correctamente el cruce de un minuto y que el servicio se detiene antes de save. Faltó aplicar las dos comparaciones con sus campos y nombrar el estado HTTP. Para el mismo equipo y una reserva activa, inicio existente < fin solicitado (14:00 < 14:01) y fin existente > inicio solicitado (15:00 > 13:00). Ambas son verdaderas. ApiExceptionHandler devuelve HTTP 409 con CONFLICTO_RESERVA. Se registró el refuerzo previo como ayuda.",
+          "fechaEvaluacion": "2026-12-01T14:00:02.583Z"
         }
       ]
     },

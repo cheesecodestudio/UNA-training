@@ -6,7 +6,7 @@ Responsabilidades de las capas
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · 6/10 · 3/3 preguntas calificadas
+**entrevista** · 7,3/10 · 3/3 preguntas calificadas
 
 ## MVC-E1 · ¿Dónde colocarías una regla de disponibilidad que debe aplicarse a toda creación de reservas?
 
@@ -76,6 +76,18 @@ Ubicaste la validación en la capa de negocio. La consulta exige ambas desiguald
 | Repositorio | Consulta y persiste |
 
 Para practicar: Un proyector tiene una única reserva activa de 14:00 a 15:00. Llega una solicitud futura de 13:00 a 14:01 y los demás datos son válidos. ¿Qué respuesta recibe el cliente? Justificá con las dos comparaciones del repositorio y explicá si se ejecuta save.
+
+### Intento 3 · 2026-12-01T14:00:02.571Z
+
+entrevista · Con pista · 7/10
+
+> Bueno, en este caso, bueno la primera solicitud que ya está reservada, ya está guardada, todo bien. Y la siguiente solicitud daría error por un minuto de diferencia. Entonces, ¿qué es lo que pasaría? Bueno, al entrar al service se hace la validación de si está ocupado en el crear del service hay una validación que dice que si existe el equipo, el ID, si el estado y que el inicio sea mayor. Bueno, tiene una validación para este caso. Entonces no llegaría al save porque va a estar ocupado y le retornaría al usuario un error, ¿verdad? Al momento de pasar por esta validación. Y esta validación pues está antes del save, entonces no se va a guardar. Entonces por ejemplo, como el caso anterior, el caso anterior si se logra hacer porque bueno, justamente, ¿verdad? Termina a las 11 y la otra empieza a las 11. Entonces esta sí cumple porque es exacto, ¿verdad? O sea, si es, no dice si es mayor o igual a la hora final, sino que nada más tiene que ser mayor a la hora final. Entonces sí pasa en el caso anterior. En este caso que estás planteando, no. Y pues le llegaría un mensaje al usuario de esto, de que no se pudo hacer la reserva
+
+Consigna de la variante: Un proyector tiene una única reserva activa de 14:00 a 15:00. Llega una solicitud futura de 13:00 a 14:01 y los demás datos son válidos. ¿Qué respuesta recibe el cliente? Justificá con las dos comparaciones del repositorio y explicá si se ejecuta save.
+
+Exactitud 3/4 · Razonamiento 2/3 · Aplicación 2/3
+
+Predijiste correctamente el cruce de un minuto y que el servicio se detiene antes de save. Faltó aplicar las dos comparaciones con sus campos y nombrar el estado HTTP. Para el mismo equipo y una reserva activa, inicio existente < fin solicitado (14:00 < 14:01) y fin existente > inicio solicitado (15:00 > 13:00). Ambas son verdaderas. ApiExceptionHandler devuelve HTTP 409 con CONFLICTO_RESERVA. Se registró el refuerzo previo como ayuda.
 
 ## MVC-A2 · Una interfaz extiende JpaRepository<Equipo, Long> y declara findByCodigo y existsByCodigo. Identificá el componente, explicá sus genéricos y la consulta derivada, y justificá dónde pondrías las reglas de reservas.
 
