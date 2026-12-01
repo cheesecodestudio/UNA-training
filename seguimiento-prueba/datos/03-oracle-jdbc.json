@@ -213,7 +213,24 @@
       "enunciado": "Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.",
       "visual": "join",
       "pista": "Después de un LEFT JOIN, la parte derecha puede quedar en NULL.",
-      "intentos": []
+      "intentos": [
+        {
+          "id": "bd-02-cca2a8b9-f688-4d8d-9393-9082999f5ebf",
+          "tipo": "entrevista",
+          "fecha": "2026-12-01T15:42:10.871Z",
+          "ayuda": false,
+          "respuesta": "Bueno, para el caso del ON mostraría el equipo A y el equipo B con 0. y para el caso en el que se mueve a un WHERE, pienso que igual quedarían 0 las dos.",
+          "consigna": "El equipo A nunca tuvo reservas y B solo tiene una reserva cancelada dentro del rango. ¿Aparece cada equipo y cuánto da COUNT(r.id) con el filtro de estado en ON o en WHERE?",
+          "evaluacion": {
+            "exactitud": 2,
+            "razonamiento": 0,
+            "aplicacion": 2
+          },
+          "comentario": "Acertaste con ON: ambos equipos se conservan y COUNT(r.id) da 0. Al mover el estado a WHERE, A tiene r.estado NULL y la comparación con ACTIVA devuelve UNKNOWN. B tiene estado CANCELADA y la comparación es falsa. WHERE solo conserva TRUE, así que desaparecen los dos equipos antes de agrupar.",
+          "fechaEvaluacion": "2026-12-01T15:42:10.890Z",
+          "variante": "Un equipo C tiene una reserva activa y otra cancelada. Un equipo D tiene solo una cancelada. Las tres reservas están dentro del rango. ¿Qué filas y conteos devuelve el reporte con el filtro en ON y con el filtro en WHERE? Justificá qué le pasa a D."
+        }
+      ]
     },
     {
       "id": "BD-03",

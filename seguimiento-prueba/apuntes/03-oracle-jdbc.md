@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · —/10 · 0/7 preguntas calificadas
+**entrevista** · 4/10 · 1/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -50,8 +50,29 @@ Identificaste que el reporte parte de equipos. INNER JOIN exige una coincidencia
 
 ## BD-02 · Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.
 
-entrevista · Pendiente
+entrevista · En práctica
 
+
+### Intento 1 · 2026-12-01T15:42:10.871Z
+
+entrevista · Sin pista · 4/10
+
+> Bueno, para el caso del ON mostraría el equipo A y el equipo B con 0. y para el caso en el que se mueve a un WHERE, pienso que igual quedarían 0 las dos.
+
+Consigna de la variante: El equipo A nunca tuvo reservas y B solo tiene una reserva cancelada dentro del rango. ¿Aparece cada equipo y cuánto da COUNT(r.id) con el filtro de estado en ON o en WHERE?
+
+Exactitud 2/4 · Razonamiento 0/3 · Aplicación 2/3
+
+Acertaste con ON: ambos equipos se conservan y COUNT(r.id) da 0. Al mover el estado a WHERE, A tiene r.estado NULL y la comparación con ACTIVA devuelve UNKNOWN. B tiene estado CANCELADA y la comparación es falsa. WHERE solo conserva TRUE, así que desaparecen los dos equipos antes de agrupar.
+
+**Reservas activas en el rango**
+
+| Equipo | Reserva que coincide | COUNT(r.id) |
+| --- | --- | --- |
+| Proyector | R-12, activa | 1 |
+| Micrófono | NULL | 0 |
+
+Para practicar: Un equipo C tiene una reserva activa y otra cancelada. Un equipo D tiene solo una cancelada. Las tres reservas están dentro del rango. ¿Qué filas y conteos devuelve el reporte con el filtro en ON y con el filtro en WHERE? Justificá qué le pasa a D.
 
 ## BD-03 · ¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.
 
