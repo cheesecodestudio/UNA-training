@@ -6,7 +6,7 @@ Transacciones, DTO y respuestas HTTP
 
 **escrito** · —/10 · 0/2 preguntas calificadas
 
-**entrevista** · —/10 · 0/2 preguntas calificadas
+**entrevista** · 7/10 · 1/2 preguntas calificadas
 
 ## API-E1 · Un equipo está libre al comenzar dos solicitudes simultáneas. ¿Qué hace el servicio para coordinar la comprobación?
 
@@ -28,8 +28,20 @@ escrito · Pendiente
 
 ## API-A1 · Dos docentes intentan reservar el mismo equipo a la vez. Seguí el flujo de @Transactional, bloqueo y chequeo de solapamiento. ¿Qué respuesta recibiría el segundo si el primero confirma?
 
-entrevista · Pendiente
+entrevista · Explicado sin ayuda
 
+
+### Intento 1 · 2026-12-01T14:30:36.847Z
+
+entrevista · Sin pista · 7/10
+
+> Bueno, volviendo a la pregunta de reserva simultánea. Bueno, lo que sucede en ese caso es que se reciben las dos, los dos requests. Pero al hacer una reserva, cuando se ejecuta la búsqueda del equipo cuando se hace la búsqueda del equipo, este repository tiene un, bueno este find, bueno se creó un find para reserva by id, el cual tiene un lock, que este lock lo que hace es que bloquea ese elemento para que no haga ninguna, no se pueda hacer otra transacción. Entonces lo que se hace es que, bueno, pues quedan ahí en cola, ¿verdad? O quedan en cola la segunda petición. Y se hace la primera reserva. Y la segunda se bloquea totalmente, ¿verdad? Se espera y al momento de que ya entra la solicitud, ya existe una reserva. Entonces, ¿qué lo bloquea en este caso? Lo bloquea que la misma hora se utiliza el mismo equipo a la misma hora. Entonces hay un conflicto con el equipo porque el unique de la base de datos lo que dice es no se puede tener un equipo que esté reservado a la misma hora de inicio
+
+Consigna de la variante: Dos docentes activos solicitan simultáneamente el mismo proyector libre de 16:00 a 17:00. Ambas solicitudes son válidas. Si la primera transacción guarda y confirma, ¿qué resultado recibe la segunda? Ubicá el bloqueo y la consulta de solapamiento dentro de la transacción.
+
+Exactitud 3/4 · Razonamiento 2/3 · Aplicación 2/3
+
+Identificaste findParaReservaById y la espera de la segunda transacción. El bloqueo pesimista de escritura coordina las operaciones que intentan bloquear la misma fila de EQUIPO. Tras el commit de la primera, la segunda obtiene el bloqueo y la consulta de solapamiento detecta la reserva activa. El servicio lanza ReservaEnConflictoException antes de save y el cliente recibe HTTP 409 con CONFLICTO_RESERVA. El esquema declara un índice ordinario de horario para RESERVA. El UNIQUE de EQUIPO protege el código del equipo.
 
 ## API-A2 · Explicá por qué serializar la entidad Reserva podía producir un error de proxy y cómo un DTO permitió listar reservas paginadas. Mostrá qué datos incluirías.
 
