@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 9,7/10 · 3/7 preguntas calificadas
+**entrevista** · 9,3/10 · 4/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -183,7 +183,7 @@ Predijiste correctamente ambos caminos. El INSERT de B falla y A queda pendiente
 
 ## BD-05 · Compará PK, UNIQUE y FK de EQUIPO con un ejemplo. ¿Qué ocurre al intentar modificar una clave referenciada?
 
-entrevista · Antecedente
+entrevista · Aplicado sin ayuda
 
 
 ### Intento 1 · Fecha sin registrar
@@ -209,6 +209,18 @@ antecedente · Ayuda sin registrar · Sin nota
 > No, se puede modificar. Pero me surge una duda. Que pasa con las relaciones a ese primary key?
 
 Con la FK inmediata del proyecto, una referencia existente impide dejar una fila hija huérfana.
+
+### Intento 4 · 2026-12-02T02:18:59.924Z
+
+entrevista · Sin pista · 8/10
+
+> Bueno, en la llave primaria que de equipo, que es el ID, es un ID que se genera automáticamente. Entonces se podría forzar el cambio del ID y si no tuviera ninguna relación, yo pienso que se podría hacer el cambio, porque no hay ninguna relación con ese ID. En el momento que ya existen relaciones es donde entra la llave foránea. Como ya existe una relación hacia ese ID, no se puede hacer ese cambio al menos de que pueda existir un trigger que actualice primero todas las tablas que están relacionadas a él y ya luego por último actualizar el ID de ese equipo. ¿Verdad? Bueno, habría que hacer algo. ¿Se duplica y se cambia el código para que no esté duplicado por la protección del unique del código? Entonces habría que hacer como que cambiar el código del proyecto del equipo a project 01 test. Luego crear un duplicado de este con el código original que diga project 01 70 y después hacer las relaciones. Y bueno, sería muy complejo, ¿verdad? Entonces se podría hacer, pero lleva proceso
+
+Consigna de la variante: EQUIPO tiene id = 7 y codigo = PROY-01. Una reserva referencia ese ID. Se intenta cambiarlo a 70, que está libre, dejando intacta la reserva. ¿Qué pasaría y qué protege cada restricción?
+
+Exactitud 3/4 · Razonamiento 2/3 · Aplicación 3/3
+
+Predijiste correctamente que la clave foránea frena el UPDATE e identificaste que UNIQUE protege el código. La clave primaria identifica cada equipo con un ID único y no nulo. La generación automática es una propiedad adicional de la columna. Cambiar primero la reserva a 70 también violaría la clave foránea mientras no exista ese equipo.
 
 ## BD-06 · Dado un UNIQUE hipotético sobre (equipo_id, inicio), explicá por qué permite algunos solapamientos y qué haría ReservaService con ellos.
 
