@@ -4,20 +4,30 @@ Restricciones, transacciones y reportes
 
 **Código del proyecto** · db scripts/tables.sql · reporte/ReporteJdbcDao.java
 
-**escrito** · 10/10 · 1/3 preguntas calificadas
+**escrito** · 10/10 · 2/3 preguntas calificadas
 
 **entrevista** · 9/10 · 6/7 preguntas calificadas
 
-Ronda 1 · 1/1 aciertos · 10/10
+Ronda 1 · 2/2 aciertos · 10/10
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
-escrito · Pendiente
+escrito · Acierto sin pista
 
 - A. Una fila con total 1
 - B. Ninguna fila
 - C. Una fila con total 0
 - D. Un error de integridad
+
+### Intento 1 · 2026-12-02T02:31:01.127Z
+
+escrito · Sin pista · 10/10
+
+> Una fila con total 0
+
+Ronda 1 · Acierto · Correcta: Una fila con total 0
+
+Correcta: Una fila con total 0. El equipo se conserva, r.id queda NULL y COUNT(r.id) cuenta valores no nulos.
 
 ## BD-E2 · Para el equipo 22 existe 10:00–11:00. ¿Qué intervalo futuro podría comenzar justo al terminar esa reserva?
 

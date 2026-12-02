@@ -127,7 +127,19 @@
       "enunciado": "Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?",
       "visual": "join",
       "pista": "Fijate qué columna recibe COUNT.",
-      "intentos": [],
+      "intentos": [
+        {
+          "id": "bd-e1-add6ba8b-2359-4f22-af30-19611f643806",
+          "tipo": "escrito",
+          "fecha": "2026-12-02T02:31:01.127Z",
+          "ayuda": false,
+          "ronda": 1,
+          "opcion": 2,
+          "respuesta": "Una fila con total 0",
+          "acierto": true,
+          "comentario": "Correcta: Una fila con total 0. El equipo se conserva, r.id queda NULL y COUNT(r.id) cuenta valores no nulos."
+        }
+      ],
       "opciones": [
         "Una fila con total 1",
         "Ninguna fila",
