@@ -240,6 +240,22 @@
           "ayuda": null,
           "respuesta": "Si hiciera un inner join aparecerían reservas sin equipo, porque puede darse el caso de que un equipo haya sido reservado. La reserva queda como historial y yo podría eliminar ese equipo. Y cuando elimine ese equipo va a aparecer como que hay un equipo nulo con X cantidad de reservas. Entonces por eso se hace un left join para que sea las reservas que tenga cada uno de los equipos",
           "comentario": "Identificaste que el reporte parte de equipos. INNER JOIN exige una coincidencia y la FK impide borrar un equipo referenciado."
+        },
+        {
+          "id": "bd-01-d410be43-57e2-4260-ac01-62f09dbb39e4",
+          "tipo": "entrevista",
+          "fecha": "2026-12-02T02:34:12.969Z",
+          "ayuda": false,
+          "respuesta": "Ok, con el inner join al hacer un inner join tiene que cumplir que ambos lados tengan datos. En el caso de equipo A no tiene reservas en la tabla de reservas. Entonces al momento de hacer esa comparación no va a aparecer el equipo A. Solo va a aparecer el equipo B porque tiene equipo y aparece en reservas. Entonces al momento de hacer el group by solo va a aparecer el equipo B",
+          "consigna": "El equipo A no tiene reservas y B tiene dos reservas activas dentro del rango. Conservamos los filtros del reporte. ¿Qué filas llegan a GROUP BY con LEFT JOIN e INNER JOIN y qué cuenta COUNT(r.id)?",
+          "evaluacion": {
+            "exactitud": 2,
+            "razonamiento": 2,
+            "aplicacion": 2
+          },
+          "comentario": "Explicaste correctamente que INNER JOIN elimina A y deja a B como único grupo. Faltó comparar con LEFT JOIN y dar ambos conteos. Antes de agrupar, INNER JOIN deja dos filas de B. LEFT JOIN añade una fila de A con r.id NULL. COUNT(r.id) ignora NULL y cuenta las dos reservas de B.",
+          "fechaEvaluacion": "2026-12-02T02:34:12.990Z",
+          "variante": "Un equipo C solo tiene una reserva cancelada y D tiene tres activas dentro del rango. El filtro ACTIVA sigue en ON. ¿Qué filas y conteos devuelve cada versión, LEFT JOIN e INNER JOIN?"
         }
       ]
     },

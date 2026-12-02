@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · 10/10 · 3/3 preguntas calificadas
 
-**entrevista** · 9/10 · 6/7 preguntas calificadas
+**entrevista** · 8,6/10 · 7/7 preguntas calificadas
 
 Ronda 1 · 3/3 aciertos · 10/10
 
@@ -69,7 +69,7 @@ Correcta: Solo A. ROLLBACK revierte la transacción pendiente. El COMMIT anterio
 
 ## BD-01 · Compará LEFT JOIN e INNER JOIN en el reporte. Predecí el resultado para un equipo sin reservas y otro con dos, y explicá COUNT(r.id).
 
-entrevista · Antecedente
+entrevista · En práctica
 
 
 ### Intento 1 · 2026-11-30
@@ -79,6 +79,27 @@ antecedente · Ayuda sin registrar · Sin nota
 > Si hiciera un inner join aparecerían reservas sin equipo, porque puede darse el caso de que un equipo haya sido reservado. La reserva queda como historial y yo podría eliminar ese equipo. Y cuando elimine ese equipo va a aparecer como que hay un equipo nulo con X cantidad de reservas. Entonces por eso se hace un left join para que sea las reservas que tenga cada uno de los equipos
 
 Identificaste que el reporte parte de equipos. INNER JOIN exige una coincidencia y la FK impide borrar un equipo referenciado.
+
+### Intento 2 · 2026-12-02T02:34:12.969Z
+
+entrevista · Sin pista · 6/10
+
+> Ok, con el inner join al hacer un inner join tiene que cumplir que ambos lados tengan datos. En el caso de equipo A no tiene reservas en la tabla de reservas. Entonces al momento de hacer esa comparación no va a aparecer el equipo A. Solo va a aparecer el equipo B porque tiene equipo y aparece en reservas. Entonces al momento de hacer el group by solo va a aparecer el equipo B
+
+Consigna de la variante: El equipo A no tiene reservas y B tiene dos reservas activas dentro del rango. Conservamos los filtros del reporte. ¿Qué filas llegan a GROUP BY con LEFT JOIN e INNER JOIN y qué cuenta COUNT(r.id)?
+
+Exactitud 2/4 · Razonamiento 2/3 · Aplicación 2/3
+
+Explicaste correctamente que INNER JOIN elimina A y deja a B como único grupo. Faltó comparar con LEFT JOIN y dar ambos conteos. Antes de agrupar, INNER JOIN deja dos filas de B. LEFT JOIN añade una fila de A con r.id NULL. COUNT(r.id) ignora NULL y cuenta las dos reservas de B.
+
+**Reservas activas en el rango**
+
+| Equipo | Reserva que coincide | COUNT(r.id) |
+| --- | --- | --- |
+| Proyector | R-12, activa | 1 |
+| Micrófono | NULL | 0 |
+
+Para practicar: Un equipo C solo tiene una reserva cancelada y D tiene tres activas dentro del rango. El filtro ACTIVA sigue en ON. ¿Qué filas y conteos devuelve cada versión, LEFT JOIN e INNER JOIN?
 
 ## BD-02 · Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.
 
