@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 9,2/10 · 5/7 preguntas calificadas
+**entrevista** · 9/10 · 6/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -265,7 +265,7 @@ Comparaste bien las claves y los rangos. Los pares (7, 10:00) y (7, 10:30) son d
 
 ## BD-07 · Elegí entre JDBC y Spring Data JPA para dos operaciones de CampusReserva. Explicá qué escribiste vos y cómo se arma el DTO del reporte.
 
-entrevista · Antecedente
+entrevista · Aplicado sin ayuda
 
 
 ### Intento 1 · 2026-11-30
@@ -275,4 +275,16 @@ antecedente · Ayuda sin registrar · Sin nota
 > Y en la dos lo que sucede aquí es que en Spring Data JPA lo que él utiliza es una estructura ya existente de Spring Boot para consultas repetitivas o consultas muy comunes, como lo puede ser crear una reserva, obtener todas las reservas. Esto lo puede hacer con esta data. Pero ¿cuándo debemos de usar JDBC? Bueno, cuando son consultas complejas, como la de reportes, porque es algo donde le estamos dando un intervalo y que traiga ciertos datos, no toda la tabla, sino ciertos datos. Entonces esa es la diferencia
 
 JPA también admite consultas complejas. JDBC te da control explícito del SQL, los parámetros y el mapeo.
+
+### Intento 2 · 2026-12-02T02:28:46.435Z
+
+entrevista · Sin pista · 8/10
+
+> Bueno, la, la diferencia es bastante notable. Cuando se usa Spring Data JPA, el repository extiende de JPA Repository y obtiene muchas de las funcionalidades que tiene este framework, que es para poder hacer saves, buscar todos los datos o obtener todos los datos, eliminar. Es menos el código que hay que hacer el desarrollador porque ya existen muchos métodos. En cambio, cuando hay que usar JDBC es para casos específicos de tal vez tablas que no existen en la base de datos, pero queremos retornar ciertos datos uniendo esas tablas o haciendo que esa tabla devuelva cierta información. Como por ejemplo el de uso equipo response es un dato nuevo, ¿verdad? Eso es casi como crear una tabla nueva, por decirlo así. No vamos a crear una tabla nueva solo para generar un reporte. Entonces este record lo que hace es devolver el ID del equipo, el nombre del equipo y el total de reservas que están relacionadas a ese equipo. Y entonces en la parte del código no necesitamos crear un service, sino crear un tipo de repository distinto, ya más personalizado, en el cual tenemos que agregar el script de SQL para saber qué es lo que queremos. Y ahí mismo crear un método que recibe las variables que estamos comparando, ¿verdad? En este caso son las fechas de cuándo inicia hasta cuándo termina el reporte o lo que se quiere ver, a ver si hay equipos ahí. Y con esto ejecutar un query específico que obtiene datos o columnas específicas. Y de ahí poder mostrar la información con este record. Entonces, resumiendo, JPA ayuda a resumir mucho el trabajo del desarrollador porque tiene muchas funcionalidades ya existentes que reducen mucho el trabajo de un CRUD. Y JDBC es algo más específico que esté buscando el desarrollador obtener en la base de datos
+
+Consigna de la variante: ¿Qué usa CampusReserva para crear una reserva y para generar el reporte por equipo? Explicá qué escribe el desarrollador y cómo una fila termina en UsoEquipoResponse.
+
+Exactitud 3/4 · Razonamiento 2/3 · Aplicación 3/3
+
+Reconociste el CRUD de JpaRepository y describiste el SQL parametrizado y los tres campos del reporte. Crear una reserva usa ReservaRepository.save. ReporteJdbcDao vincula las fechas en un PreparedStatement y convierte cada fila del ResultSet en un UsoEquipoResponse. El record representa una fila del resultado. Tanto JDBC como JPA admiten consultas personalizadas, y la decisión de usar un servicio depende de las responsabilidades del caso de uso.
 
