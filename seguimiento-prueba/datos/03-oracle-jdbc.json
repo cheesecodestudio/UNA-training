@@ -293,6 +293,21 @@
           "ayuda": null,
           "respuesta": "UQ es restriccion y ORA es error",
           "comentario": "Precisaste la distinción después de la devolución."
+        },
+        {
+          "id": "bd-03-68592f68-fec8-415b-9b27-f869c8377451",
+          "tipo": "entrevista",
+          "fecha": "2026-12-02T02:12:15.493Z",
+          "ayuda": false,
+          "respuesta": "Bueno, el hora cero cero cero uno lo que nos dice es que hubo un conflicto al momento de hacer alguna transacción. Y el código UQ equipo código lo que dice es que la validación de unique key es la que está el constraint de unique key, es el que está diciendo que hay un problema ahí al momento de crear la línea. Entonces esos dos podemos decir que se está haciendo una inserción. Lo que está fallando es que el código project 01 ya existe",
+          "consigna": "En CampusReserva ya existe un proyector con código PROY-01. Otro INSERT con ese código devuelve ORA-00001 y menciona UQ_EQUIPO_CODIGO. ¿Qué te dice cada nombre al diagnosticar el fallo?",
+          "evaluacion": {
+            "exactitud": 3,
+            "razonamiento": 3,
+            "aplicacion": 3
+          },
+          "comentario": "Distinguís la restricción concreta y detectás correctamente el código duplicado del caso. ORA-00001 identifica específicamente una violación de unicidad. UQ_EQUIPO_CODIGO identifica el UNIQUE sobre EQUIPO.codigo. El contexto de la operación indica que fue un INSERT; el mismo error también puede ocurrir en un UPDATE.",
+          "fechaEvaluacion": "2026-12-02T02:12:15.524Z"
         }
       ]
     },

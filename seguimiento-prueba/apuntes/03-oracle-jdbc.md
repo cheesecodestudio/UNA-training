@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 10/10 · 1/7 preguntas calificadas
+**entrevista** · 9,5/10 · 2/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -109,7 +109,7 @@ Predijiste el resultado y explicaste el momento decisivo: WHERE elimina la únic
 
 ## BD-03 · ¿Cómo identifica Oracle un duplicado de código en un INSERT o UPDATE? Distinguí restricción y código de error con un ejemplo.
 
-entrevista · Antecedente
+entrevista · Aplicado sin ayuda
 
 
 ### Intento 1 · Fecha sin registrar
@@ -135,6 +135,18 @@ antecedente · Ayuda sin registrar · Sin nota
 > UQ es restriccion y ORA es error
 
 Precisaste la distinción después de la devolución.
+
+### Intento 4 · 2026-12-02T02:12:15.493Z
+
+entrevista · Sin pista · 9/10
+
+> Bueno, el hora cero cero cero uno lo que nos dice es que hubo un conflicto al momento de hacer alguna transacción. Y el código UQ equipo código lo que dice es que la validación de unique key es la que está el constraint de unique key, es el que está diciendo que hay un problema ahí al momento de crear la línea. Entonces esos dos podemos decir que se está haciendo una inserción. Lo que está fallando es que el código project 01 ya existe
+
+Consigna de la variante: En CampusReserva ya existe un proyector con código PROY-01. Otro INSERT con ese código devuelve ORA-00001 y menciona UQ_EQUIPO_CODIGO. ¿Qué te dice cada nombre al diagnosticar el fallo?
+
+Exactitud 3/4 · Razonamiento 3/3 · Aplicación 3/3
+
+Distinguís la restricción concreta y detectás correctamente el código duplicado del caso. ORA-00001 identifica específicamente una violación de unicidad. UQ_EQUIPO_CODIGO identifica el UNIQUE sobre EQUIPO.codigo. El contexto de la operación indica que fue un INSERT; el mismo error también puede ocurrir en un UPDATE.
 
 ## BD-04 · Con autocommit desactivado, ¿qué pasa con el primer INSERT si el segundo falla? Mostrá el efecto de COMMIT y ROLLBACK.
 
