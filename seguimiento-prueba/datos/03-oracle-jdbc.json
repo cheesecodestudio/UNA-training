@@ -333,6 +333,21 @@
           "ayuda": null,
           "respuesta": "Si el autocommit no está habilitado se puede perder ese insert",
           "comentario": "Un rollback antes del commit revierte el primer cambio pendiente."
+        },
+        {
+          "id": "bd-04-3ff15158-63d5-461a-a372-71d867231052",
+          "tipo": "entrevista",
+          "fecha": "2026-12-02T02:14:08.927Z",
+          "ayuda": false,
+          "respuesta": "Bueno, sí el autocommit está desactivado. Lo que pasaría es lo siguiente: si yo ejecuto commit, se va a guardar el equipo que se guardó, del equipo A se guardó. Y si ejecuto un rollback primero, como dio error, no se hizo la inserción del equipo B. Y entonces al hacer un rollback el equipo A desaparece porque no tiene autocommit Sí.",
+          "consigna": "En la misma conexión JDBC, con autocommit desactivado, INSERT A funciona e INSERT B falla con ORA-00001. ¿Qué pasa con A y qué queda guardado con COMMIT o ROLLBACK?",
+          "evaluacion": {
+            "exactitud": 4,
+            "razonamiento": 3,
+            "aplicacion": 3
+          },
+          "comentario": "Predijiste correctamente ambos caminos. El INSERT de B falla y A queda pendiente en la misma transacción. COMMIT confirma A. ROLLBACK antes de confirmar revierte A. En ambos caminos B queda fuera.",
+          "fechaEvaluacion": "2026-12-02T02:14:08.947Z"
         }
       ]
     },

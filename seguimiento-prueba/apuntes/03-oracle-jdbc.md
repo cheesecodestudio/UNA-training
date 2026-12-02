@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 9,5/10 · 2/7 preguntas calificadas
+**entrevista** · 9,7/10 · 3/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -150,7 +150,7 @@ Distinguís la restricción concreta y detectás correctamente el código duplic
 
 ## BD-04 · Con autocommit desactivado, ¿qué pasa con el primer INSERT si el segundo falla? Mostrá el efecto de COMMIT y ROLLBACK.
 
-entrevista · Antecedente
+entrevista · Aplicado sin ayuda
 
 
 ### Intento 1 · Fecha sin registrar
@@ -168,6 +168,18 @@ antecedente · Ayuda sin registrar · Sin nota
 > Si el autocommit no está habilitado se puede perder ese insert
 
 Un rollback antes del commit revierte el primer cambio pendiente.
+
+### Intento 3 · 2026-12-02T02:14:08.927Z
+
+entrevista · Sin pista · 10/10
+
+> Bueno, sí el autocommit está desactivado. Lo que pasaría es lo siguiente: si yo ejecuto commit, se va a guardar el equipo que se guardó, del equipo A se guardó. Y si ejecuto un rollback primero, como dio error, no se hizo la inserción del equipo B. Y entonces al hacer un rollback el equipo A desaparece porque no tiene autocommit Sí.
+
+Consigna de la variante: En la misma conexión JDBC, con autocommit desactivado, INSERT A funciona e INSERT B falla con ORA-00001. ¿Qué pasa con A y qué queda guardado con COMMIT o ROLLBACK?
+
+Exactitud 4/4 · Razonamiento 3/3 · Aplicación 3/3
+
+Predijiste correctamente ambos caminos. El INSERT de B falla y A queda pendiente en la misma transacción. COMMIT confirma A. ROLLBACK antes de confirmar revierte A. En ambos caminos B queda fuera.
 
 ## BD-05 · Compará PK, UNIQUE y FK de EQUIPO con un ejemplo. ¿Qué ocurre al intentar modificar una clave referenciada?
 
