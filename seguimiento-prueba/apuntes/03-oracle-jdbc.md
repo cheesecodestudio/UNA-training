@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · —/10 · 0/3 preguntas calificadas
 
-**entrevista** · 9,3/10 · 4/7 preguntas calificadas
+**entrevista** · 9,2/10 · 5/7 preguntas calificadas
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -224,7 +224,7 @@ Predijiste correctamente que la clave foránea frena el UPDATE e identificaste q
 
 ## BD-06 · Dado un UNIQUE hipotético sobre (equipo_id, inicio), explicá por qué permite algunos solapamientos y qué haría ReservaService con ellos.
 
-entrevista · Antecedente
+entrevista · Aplicado sin ayuda
 
 
 ### Intento 1 · Fecha sin registrar
@@ -250,6 +250,18 @@ antecedente · Ayuda sin registrar · Sin nota
 > Bueno, bueno, esto pasa porque la validación dice que las horas de inicio tienen que ser distintas. Y en efecto, son distintas. Una es a las 10 y la otra a las 10 y media. Entonces, aunque esté en medio del intervalo, es esa validación hace que se pueda crear directamente desde la base de datos, ¿verdad? O que no se valide ese choque.
 
 Un UNIQUE hipotético permitiría inicios distintos. En el servicio, la consulta compara el inicio y el fin.
+
+### Intento 4 · 2026-12-02T02:22:16.614Z
+
+entrevista · Sin pista · 9/10
+
+> Que si tuviéramos esa restricción de ese Unix de equipo ID inicio y tenemos esa reserva de 10 a 11 e intentamos otra solicitud de ese mismo equipo pero de diez y media a once y media. Si lo intentamos agregar desde la base de datos, ¿sería posible agregar esa nueva reservación? Ya que el unique lo que hace es combinar el equipo ID con la hora de inicio. Y en este caso equipo ID sería del, no sé, sería project 01. Y la hora sería 10, el que ya está guardado. Y el que se va a guardar nuevo sería project01 con diez y media. Entonces son diferentes. Sí se podría guardar esa segunda fila o ese segundo intento. La diferencia con utilizar la aplicación y que pase por reserva service es que reserva service lo que hace es hacer esta validación de rangos. Obtiene si hay un equipo que esté dentro de ese rango. Entonces le dice, no, usted no puede agregarse porque ya hay una reserva dentro de ese tiempo y habría solapamiento. Entonces el service lo que evita es eso, que exista ese solapamiento
+
+Consigna de la variante: Con UNIQUE hipotético (equipo_id, inicio), el proyector 7 tiene una reserva activa de 10:00 a 11:00 y recibe otra solicitud de 10:30 a 11:30. ¿Qué decide la restricción, qué decide el servicio y qué recibe el cliente?
+
+Exactitud 3/4 · Razonamiento 3/3 · Aplicación 3/3
+
+Comparaste bien las claves y los rangos. Los pares (7, 10:00) y (7, 10:30) son distintos. El identificador de la clave foránea es 7, mientras PROY-01 es el código del equipo. El servicio detecta una reserva activa solapada, se detiene antes de save y el cliente recibe HTTP 409 con CONFLICTO_RESERVA.
 
 ## BD-07 · Elegí entre JDBC y Spring Data JPA para dos operaciones de CampusReserva. Explicá qué escribiste vos y cómo se arma el DTO del reporte.
 
