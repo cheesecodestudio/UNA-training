@@ -4,9 +4,11 @@ Restricciones, transacciones y reportes
 
 **Código del proyecto** · db scripts/tables.sql · reporte/ReporteJdbcDao.java
 
-**escrito** · —/10 · 0/3 preguntas calificadas
+**escrito** · 10/10 · 1/3 preguntas calificadas
 
 **entrevista** · 9/10 · 6/7 preguntas calificadas
+
+Ronda 1 · 1/1 aciertos · 10/10
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -28,12 +30,22 @@ escrito · Pendiente
 
 ## BD-E3 · Con autocommit desactivado, confirmaste A; después insertaste B y ejecutaste ROLLBACK. ¿Qué queda?
 
-escrito · Pendiente
+escrito · Acierto sin pista
 
 - A. Solo A
 - B. Solo B
 - C. A y B
 - D. Ninguna fila
+
+### Intento 1 · 2026-12-02T02:30:09.982Z
+
+escrito · Sin pista · 10/10
+
+> Solo A
+
+Ronda 1 · Acierto · Correcta: Solo A
+
+Correcta: Solo A. ROLLBACK revierte la transacción pendiente. El COMMIT anterior hizo persistente A.
 
 ## BD-01 · Compará LEFT JOIN e INNER JOIN en el reporte. Predecí el resultado para un equipo sin reservas y otro con dos, y explicá COUNT(r.id).
 

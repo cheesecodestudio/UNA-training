@@ -173,7 +173,19 @@
       "enunciado": "Con autocommit desactivado, confirmaste A; después insertaste B y ejecutaste ROLLBACK. ¿Qué queda?",
       "visual": "tx",
       "pista": "Ubicá la frontera del último COMMIT.",
-      "intentos": [],
+      "intentos": [
+        {
+          "id": "bd-e3-56c95a2a-8bef-44b2-887a-d4ec92fb9ad2",
+          "tipo": "escrito",
+          "fecha": "2026-12-02T02:30:09.982Z",
+          "ayuda": false,
+          "ronda": 1,
+          "opcion": 0,
+          "respuesta": "Solo A",
+          "acierto": true,
+          "comentario": "Correcta: Solo A. ROLLBACK revierte la transacción pendiente. El COMMIT anterior hizo persistente A."
+        }
+      ],
       "opciones": [
         "Solo A",
         "Solo B",
