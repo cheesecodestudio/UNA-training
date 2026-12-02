@@ -6,7 +6,7 @@ Restricciones, transacciones y reportes
 
 **escrito** · 10/10 · 3/3 preguntas calificadas
 
-**entrevista** · 8,6/10 · 7/7 preguntas calificadas
+**entrevista** · 9,1/10 · 7/7 preguntas calificadas
 
 Ronda 1 · 3/3 aciertos · 10/10
 
@@ -100,6 +100,18 @@ Explicaste correctamente que INNER JOIN elimina A y deja a B como único grupo. 
 | Micrófono | NULL | 0 |
 
 Para practicar: Un equipo C solo tiene una reserva cancelada y D tiene tres activas dentro del rango. El filtro ACTIVA sigue en ON. ¿Qué filas y conteos devuelve cada versión, LEFT JOIN e INNER JOIN?
+
+### Intento 3 · 2026-12-02T02:41:17.612Z
+
+entrevista · Con pista · 10/10
+
+> Bueno, con el problema que planteas sería algo así. Si hacemos un inner join con estos datos y este filtro, lo que va a pasar es que al momento de hacer el inner join, el C no va a tener ningún valor porque tiene que estar activo. Y C lo que tiene es una reserva cancelada. Entonces va a ser un dato que no retorna nada. La de equipo C no va a retornar una fila al momento de hacer el group by porque ese dato o esa fila no se retornó. Y el D sí, porque D va a tener, este, bueno tiene un equipo con tres reservas activas. Entonces va a devolver tres filas. Entonces al momento de hacer el group by va a mostrar B con C, perdón, D con tres, con un valor de tres, que son las tres reservas. Ahora, si lo hacemos con un left, lo que sucede es que encuentra un equipo que es el lado de la izquierda de la consulta. Y al hacer el join con reservas, a C le van a aparecer datos nulos porque no cumple, o sea tiene una reserva pero está cancelada. Entonces el filtro de estado lo va a quitar y bueno va a decir que A, pero va a mostrar una fila donde va a decir que C tiene una reserva nula o que tiene un ID nulo. Y D va a seguir igual, va a tener los tres activos. Entonces va a mostrar C cero y D tres
+
+Consigna de la variante: Un equipo C solo tiene una reserva cancelada y D tiene tres activas dentro del rango. El filtro ACTIVA sigue en ON. ¿Qué filas y conteos devuelve cada versión, LEFT JOIN e INNER JOIN?
+
+Exactitud 4/4 · Razonamiento 3/3 · Aplicación 3/3
+
+Identificaste las filas que llegan a GROUP BY en ambas consultas. INNER JOIN deja solo D con 3. LEFT JOIN conserva C con r.id NULL, que COUNT(r.id) ignora, y devuelve C con 0 y D con 3. La fila con NULL representa al equipo sin una reserva activa que coincida con ON. Se registró la ayuda visual previa.
 
 ## BD-02 · Mové mentalmente r.estado = 'ACTIVA' de ON a WHERE. ¿Qué filas se pierden? Ilustralo con un equipo sin reservas y uno con una cancelada.
 
