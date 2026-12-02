@@ -4,11 +4,11 @@ Restricciones, transacciones y reportes
 
 **Código del proyecto** · db scripts/tables.sql · reporte/ReporteJdbcDao.java
 
-**escrito** · 10/10 · 2/3 preguntas calificadas
+**escrito** · 10/10 · 3/3 preguntas calificadas
 
 **entrevista** · 9/10 · 6/7 preguntas calificadas
 
-Ronda 1 · 2/2 aciertos · 10/10
+Ronda 1 · 3/3 aciertos · 10/10
 
 ## BD-E1 · Un equipo sin reservas coincide con cero filas derechas. Con el LEFT JOIN del reporte, ¿qué devuelve COUNT(r.id) para ese equipo?
 
@@ -31,12 +31,22 @@ Correcta: Una fila con total 0. El equipo se conserva, r.id queda NULL y COUNT(r
 
 ## BD-E2 · Para el equipo 22 existe 10:00–11:00. ¿Qué intervalo futuro podría comenzar justo al terminar esa reserva?
 
-escrito · Pendiente
+escrito · Acierto sin pista
 
 - A. 09:50–10:10
 - B. 11:00–12:00
 - C. 09:00–10:30
 - D. 10:30–10:45
+
+### Intento 1 · 2026-12-02T02:32:14.269Z
+
+escrito · Sin pista · 10/10
+
+> 11:00–12:00
+
+Ronda 1 · Acierto · Correcta: 11:00–12:00
+
+Correcta: 11:00–12:00. A las 11:00 el inicio nuevo es igual al fin existente. Los intervalos contiguos son compatibles.
 
 ## BD-E3 · Con autocommit desactivado, confirmaste A; después insertaste B y ejecutaste ROLLBACK. ¿Qué queda?
 

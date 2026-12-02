@@ -162,7 +162,19 @@
       "enunciado": "Para el equipo 22 existe 10:00–11:00. ¿Qué intervalo futuro podría comenzar justo al terminar esa reserva?",
       "visual": "horas",
       "pista": "La política de cruce usa dos desigualdades estrictas.",
-      "intentos": [],
+      "intentos": [
+        {
+          "id": "bd-e2-e1885900-bb27-47b9-9c42-c27b683ef548",
+          "tipo": "escrito",
+          "fecha": "2026-12-02T02:32:14.269Z",
+          "ayuda": false,
+          "ronda": 1,
+          "opcion": 1,
+          "respuesta": "11:00–12:00",
+          "acierto": true,
+          "comentario": "Correcta: 11:00–12:00. A las 11:00 el inicio nuevo es igual al fin existente. Los intervalos contiguos son compatibles."
+        }
+      ],
       "opciones": [
         "09:50–10:10",
         "11:00–12:00",
